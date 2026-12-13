@@ -48,6 +48,7 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
     font-family: var(--serif);
     background-color: var(--paper);
@@ -194,6 +195,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
   border-bottom: 1px solid var(--rule);
   background: color-mix(in srgb, var(--paper) 88%, transparent);
   backdrop-filter: saturate(120%) blur(10px);
@@ -1628,7 +1630,7 @@
 
 .ir-footer {
   border-top: 1px solid var(--rule);
-  padding: 3.25rem 0 2.5rem;
+  padding: 3.25rem 0 calc(2.5rem + env(safe-area-inset-bottom, 0px));
   margin-top: 1rem;
 }
 

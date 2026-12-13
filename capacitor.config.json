@@ -1,0 +1,16 @@
+{
+  "appId": "app.inkwellreveries",
+  "appName": "Inkwell Reveries",
+  "webDir": "dist",
+  "backgroundColor": "#f5efe3",
+  "android": {
+    "backgroundColor": "#f5efe3"
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "LIGHT",
+      "backgroundColor": "#f5efe3"
+    }
+  }
+}

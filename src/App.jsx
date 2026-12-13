@@ -1,4 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import {
   Bookmark,
   BookOpen,
@@ -406,13 +409,19 @@ export default function App() {
     setCmsRefreshNonce((n) => n + 1);
   }, []);
 
-  // Sync theme attribute on <html> & localStorage
+  // Sync theme attribute on <html>, localStorage & native StatusBar
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', themeKey);
     try {
       localStorage.setItem(THEME_KEY, themeKey);
     } catch {
       // ignore
+    }
+    if (Capacitor.isNativePlatform()) {
+      StatusBar.setStyle({ style: themeKey === 'night' ? Style.Dark : Style.Light }).catch(() => {});
+      StatusBar.setBackgroundColor({
+        color: themeKey === 'night' ? '#14120f' : '#f5efe3',
+      }).catch(() => {});
     }
   }, [themeKey]);
 
@@ -560,6 +569,43 @@ export default function App() {
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, [chapters]);
+
+  // Native Android hardware back button handling
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let listenerHandle = null;
+    CapApp.addListener('backButton', ({ canGoBack }) => {
+      if (authModalOpen) { setAuthModalOpen(false); return; }
+      if (accountModalOpen) { setAccountModalOpen(false); return; }
+      if (authorModalOpen) { setAuthorModalOpen(false); return; }
+      if (guidelinesOpen) { setGuidelinesOpen(false); return; }
+      if (bpEngageOpen) { setBpEngageOpen(false); return; }
+      if (logOpen) { setLogOpen(false); return; }
+
+      if (route.screen !== 'library') {
+        if (canGoBack && window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.hash = '#/';
+        }
+        return;
+      }
+      CapApp.exitApp();
+    }).then((handle) => {
+      listenerHandle = handle;
+    });
+    return () => {
+      if (listenerHandle) listenerHandle.remove();
+    };
+  }, [
+    authModalOpen,
+    accountModalOpen,
+    authorModalOpen,
+    guidelinesOpen,
+    bpEngageOpen,
+    logOpen,
+    route.screen,
+  ]);
 
   const navigateHash = useCallback(
     (nextHash) => {
