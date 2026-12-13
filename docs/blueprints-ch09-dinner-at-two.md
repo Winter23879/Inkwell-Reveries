@@ -2,7 +2,7 @@
 ## Dinner at Two
 
 **Stage 1 script — for approval.**
-**Length: 51 beats.**
+**Length: 53 beats.**
 
 Cast: Sameeksha, Priya, Aarav, Batra, Sid.
 Backgrounds: `print_shop`, `kitchen`.
