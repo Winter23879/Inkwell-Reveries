@@ -3,14 +3,39 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { CHARACTER_ROSTER } from '../data/storyChapters';
 
-const AI_ANIME_CUTOUTS = {
-  maya: '/assets/chars/maya.png',
-  raj: '/assets/chars/raj.png',
-  leo: '/assets/chars/leo.png',
-  mom: '/assets/chars/mom.png',
-  priya: '/assets/chars/priya.png',
-  verma: '/assets/chars/verma.png',
-};
+const EXPRESSION_CHARS = new Set([
+  'maya',
+  'kabir',
+  'mom',
+  'raj',
+  'leo',
+  'priya',
+  'aarav',
+  'verma',
+  'batra',
+  'kulkarni',
+  'menon',
+]);
+
+function mapExpressionToSheet(expression = 'calm') {
+  const e = String(expression || 'calm').toLowerCase();
+  if (['smiling', 'laughing', 'beaming', 'proud', 'teasing', 'waving', 'warm', 'relieved'].includes(e)) {
+    return 'smiling';
+  }
+  if (['worried', 'stressed', 'anxious', 'concerned'].includes(e)) {
+    return 'worried';
+  }
+  if (['sad', 'crying', 'tired', 'injured_icu', 'nostalgic', 'downcast'].includes(e)) {
+    return 'sad';
+  }
+  if (['serious', 'stern', 'dry', 'focused', 'annoyed', 'firm'].includes(e)) {
+    return 'serious';
+  }
+  if (['shocked', 'surprised', 'frozen'].includes(e)) {
+    return 'shocked';
+  }
+  return 'calm';
+}
 
 /**
  * Transparent cel-shaded anime SVG bust (no box/background fill) so vector characters
@@ -310,7 +335,11 @@ export function CharacterSprite({
   const wrapRef = useRef(null);
   const breathRef = useRef(null);
   const charMeta = CHARACTER_ROSTER[charId] || CHARACTER_ROSTER.maya;
-  const cutoutSrc = customImageUrl || AI_ANIME_CUTOUTS[charId] || '';
+  const cutoutSrc =
+    customImageUrl ||
+    (EXPRESSION_CHARS.has(charId)
+      ? `/assets/chars/${charId}/${mapExpressionToSheet(expression)}.png`
+      : '');
 
   // Active speaker focus (bright foreground) vs silent listener dim
   useGSAP(

@@ -49,6 +49,9 @@ export const SCENE_BACKGROUNDS = [
   { id: 'studio', label: '3rd-Floor Architecture Studio' },
   { id: 'cafeteria', label: 'Campus Cafeteria' },
   { id: 'icu', label: 'St. Jude’s General Hospital (ICU)' },
+  { id: 'hospital_corridor', label: 'St. Jude’s Hospital Corridor' },
+  { id: 'cremation_ground', label: 'Cremation Ground (Riverbank)' },
+  { id: 'bank_office', label: 'Bank Branch Office' },
 ];
 
 export const INITIAL_CHAPTERS = [
@@ -1323,4 +1326,8416 @@ export const INITIAL_CHAPTERS = [
       },
     ],
   },
+  {
+    "id": "ch3",
+    "number": "03",
+    "title": "Chapter 3",
+    "subtitle": "The House Without Him",
+    "publishedAt": "18 Oct 2026",
+    "lines": [
+      {
+        "id": "ch3_l1",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The corridor lights were still off. The windows did the work. Sameeksha's kurta had a dried rain stain on the shoulder, shaped like a leaf."
+      },
+      {
+        "id": "ch3_l2",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The discharge counter had a register, a carbon sheet, and a clerk who wrote without looking up."
+      },
+      {
+        "id": "ch3_l3",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Clerk: \"Father's name?\""
+      },
+      {
+        "id": "ch3_l4",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Deepak Verma. V-E-R-M-A.\""
+      },
+      {
+        "id": "ch3_l5",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Clerk: \"Yahan Varma likha hai.\""
+      },
+      {
+        "id": "ch3_l6",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          }
+        ],
+        "text": "\"Toh theek kar dijiye.\""
+      },
+      {
+        "id": "ch3_l7",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "He corrected it with one stroke, turned the register around. Three places to sign, one thumbprint."
+      },
+      {
+        "id": "ch3_l8",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid stood against the wall with a white plastic bag. Inside: Dad's wallet, his spectacles with one cracked lens, one rubber slipper."
+      },
+      {
+        "id": "ch3_l9",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Phone bhi diya. Fourteen percent hai. Charger ghar pe hai.\""
+      },
+      {
+        "id": "ch3_l10",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "An attendant in grey touched Sameeksha's elbow and asked for a settlement to move the body to the van."
+      },
+      {
+        "id": "ch3_l11",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "She opened Dad's wallet. A folded five-hundred, a petrol receipt, a photo of Sid in his school uniform."
+      },
+      {
+        "id": "ch3_l12",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Papa ka paisa kyun?\""
+      },
+      {
+        "id": "ch3_l13",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Abhi nahi, Sid.\""
+      },
+      {
+        "id": "ch3_l14",
+        "bg": "hospital_corridor",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The attendant counted the note twice and put it in his shirt pocket. The van had a picture of a god on the dashboard and a pine freshener hanging from the mirror."
+      },
+      {
+        "id": "ch3_l15",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "The ghat was past the brick kiln, on the south side of the river. Smoke from two pyres sat low over the water."
+      },
+      {
+        "id": "ch3_l16",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The purohit asked for the name in full and wrote it in a ledger with a ballpoint."
+      },
+      {
+        "id": "ch3_l17",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Purohit: \"Beta, aap karogi?\" He held out the matchbox."
+      },
+      {
+        "id": "ch3_l18",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid stepped back until his shoulder touched the wall."
+      },
+      {
+        "id": "ch3_l19",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Sameeksha held her own wrist with one hand and struck the match with the other. The wood was dry. It caught on the second try."
+      },
+      {
+        "id": "ch3_l20",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The purohit began. She didn't know the words. She watched his mouth and moved her lips when he did."
+      },
+      {
+        "id": "ch3_l21",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Didi.\""
+      },
+      {
+        "id": "ch3_l22",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "sad",
+            "position": "left"
+          }
+        ],
+        "text": "She looked. He was crying without any sound, both hands pressed over his mouth. She reached back and held his sleeve, not his hand."
+      },
+      {
+        "id": "ch3_l23",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "A man from the transport company came up with a marigold garland, sweating through his shirt."
+      },
+      {
+        "id": "ch3_l24",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"Deepak bhai ke liye.\" He gave her an envelope. \"Company se. Advance. Form baad mein aayega.\""
+      },
+      {
+        "id": "ch3_l25",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kitna?\""
+      },
+      {
+        "id": "ch3_l26",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"Das hazaar.\""
+      },
+      {
+        "id": "ch3_l27",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The envelope was warm from his shirt pocket. She put it in her bag without opening it."
+      },
+      {
+        "id": "ch3_l28",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"Bhaiya bahut safe driver the. Highway pe unki taraf se koi galti nahi thi.\""
+      },
+      {
+        "id": "ch3_l29",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kisko pata hai?\""
+      },
+      {
+        "id": "ch3_l30",
+        "bg": "cremation_ground",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He looked at the pyre. \"Truck wala bhaag gaya. Number aadha hi mila.\" The purohit asked them to step back, and the smoke changed direction."
+      },
+      {
+        "id": "ch3_l31",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The neighbours had sent food in steel dabbas with chits taped on top. One said \"shahi paneer\", in a neat hand. One only said \"beta, kha lo.\""
+      },
+      {
+        "id": "ch3_l32",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Mom's tiffin was still in the fridge from yesterday. Two rotis, a wedge of lemon, the lid snapped shut."
+      },
+      {
+        "id": "ch3_l33",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid opened the fridge, saw it, and closed it."
+      },
+      {
+        "id": "ch3_l34",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sameeksha washed the dabbas at the sink. The tap ran. Sid sat at the table with an empty plate in front of him."
+      },
+      {
+        "id": "ch3_l35",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Didi, Mom ko kab batayenge?\""
+      },
+      {
+        "id": "ch3_l36",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She turned the tap off."
+      },
+      {
+        "id": "ch3_l37",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Jab woh pooche.\""
+      },
+      {
+        "id": "ch3_l38",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aur agar na pooche?\""
+      },
+      {
+        "id": "ch3_l39",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The clock above the fridge ticked. The TV was off, so it sounded loud."
+      },
+      {
+        "id": "ch3_l40",
+        "bg": "kitchen",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Woh poochegi.\""
+      },
+      {
+        "id": "ch3_l41",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "The bank opened half an hour late. The guard raised the shutter and dust went up in the light."
+      },
+      {
+        "id": "ch3_l42",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The manager's desk had a glass partition, a small fan, and a register with a torn cover."
+      },
+      {
+        "id": "ch3_l43",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Manager: \"Account holder?\""
+      },
+      {
+        "id": "ch3_l44",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Deepak Verma. Joint account. Meri mummy doosri holder hain.\""
+      },
+      {
+        "id": "ch3_l45",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Manager: \"Nominee?\""
+      },
+      {
+        "id": "ch3_l46",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Sunita Verma.\""
+      },
+      {
+        "id": "ch3_l47",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "Manager: \"Woh sign karengi.\""
+      },
+      {
+        "id": "ch3_l48",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Woh ICU mein hain.\""
+      },
+      {
+        "id": "ch3_l49",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The manager stopped writing. Behind him, a fixed-deposit poster showed a family on a beach."
+      },
+      {
+        "id": "ch3_l50",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Manager: \"Toh succession certificate laana padega. Ya power of attorney. Do mahine, kabhi teen.\""
+      },
+      {
+        "id": "ch3_l51",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aur balance?\""
+      },
+      {
+        "id": "ch3_l52",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He turned the screen a little. Four thousand two hundred ten rupees. She had expected more."
+      },
+      {
+        "id": "ch3_l53",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Manager: \"EMI bhi chal rahi hai. Auto-debit.\""
+      },
+      {
+        "id": "ch3_l54",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kaunsa EMI?\""
+      },
+      {
+        "id": "ch3_l55",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Manager: \"Papa ne bataya nahi? Scooter loan. Four thousand a month.\""
+      },
+      {
+        "id": "ch3_l56",
+        "bg": "bank_office",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "sad",
+            "position": "left"
+          }
+        ],
+        "text": "The pen on the counter was chained to the desk. She asked to freeze the account. He asked for the nominee. She left the pen on the form."
+      },
+      {
+        "id": "ch3_l57",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          }
+        ],
+        "text": "At home she sat on the floor between the two beds. Dad's shirt was over the chair, sleeves still rolled to the elbow."
+      },
+      {
+        "id": "ch3_l58",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "She opened his phone. Fourteen percent. The gallery was mostly photographs of receipts and one blurry picture of the kitchen shelf, taken from below."
+      },
+      {
+        "id": "ch3_l59",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid stood in the doorway with a glass of water."
+      },
+      {
+        "id": "ch3_l60",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Didi, kuch khao.\""
+      },
+      {
+        "id": "ch3_l61",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tu kha.\""
+      },
+      {
+        "id": "ch3_l62",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "He put the glass on the floor and sat on the other side of the bed, where she couldn't see him."
+      },
+      {
+        "id": "ch3_l63",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "Her phone buzzed. St. Jude's billing. \"Deposit balance due tomorrow. ₹30,000.\""
+      },
+      {
+        "id": "ch3_l64",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "She read it twice. Then she took out the transport company's envelope. Ten thousand, in hundreds, still smelling of another man's pocket. She said, \"Sid. Subah jaldi uthana.\""
+      },
+      {
+        "id": "ch3_l65",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kyun?\""
+      },
+      {
+        "id": "ch3_l66",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Paisa jodna hai.\""
+      },
+      {
+        "id": "ch3_l67",
+        "bg": "bedroom",
+        "weather": "rain",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "**End of Chapter 3.**"
+      }
+    ]
+  },
+  {
+    "id": "ch4",
+    "number": "04",
+    "title": "Chapter 4",
+    "subtitle": "Thirty Thousand",
+    "publishedAt": "22 Oct 2026",
+    "lines": [
+      {
+        "id": "ch4_l1",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "They counted at the kitchen table before the water boiled. The transport company's envelope. Mom's purse. The steel dabba where she kept coins."
+      },
+      {
+        "id": "ch4_l2",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Sameeksha's savings were in a biscuit tin: six thousand, for a drafting tablet. She had circled the model in a magazine and kept the page under the tin."
+      },
+      {
+        "id": "ch4_l3",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid broke his piggy bank with a hammer, wrapped in a towel so the neighbours wouldn't hear. He sorted the coins into saucers by size."
+      },
+      {
+        "id": "ch4_l4",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "Total: eighteen thousand two hundred. Sameeksha wrote it on the back of the electricity bill."
+      },
+      {
+        "id": "ch4_l5",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Das hazaar aur chahiye.\""
+      },
+      {
+        "id": "ch4_l6",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Gyarah hazaar aath sau.\""
+      },
+      {
+        "id": "ch4_l7",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Meri cycle—\""
+      },
+      {
+        "id": "ch4_l8",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi.\""
+      },
+      {
+        "id": "ch4_l9",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Didi—\""
+      },
+      {
+        "id": "ch4_l10",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi, Sid.\""
+      },
+      {
+        "id": "ch4_l11",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "He didn't argue. He washed the cups and put them upside down on the rack, the way Mom did."
+      },
+      {
+        "id": "ch4_l12",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sameeksha called Priya. In the background she could hear the studio — pencils, someone's playlist, a chair dragging."
+      },
+      {
+        "id": "ch4_l13",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Main aa rahi hoon.\""
+      },
+      {
+        "id": "ch4_l14",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Paisa—\""
+      },
+      {
+        "id": "ch4_l15",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Bakwaas mat kar.\""
+      },
+      {
+        "id": "ch4_l16",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Udhaar hai. Lautana padega.\""
+      },
+      {
+        "id": "ch4_l17",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Toh lauta dena.\""
+      },
+      {
+        "id": "ch4_l18",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya and Aarav came an hour later. They put seven thousand on the table in an envelope marked \"SCOOTY\" in Priya's handwriting, with the word crossed out."
+      },
+      {
+        "id": "ch4_l19",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Count kar lena. Main maths mein kamzor hoon.\""
+      },
+      {
+        "id": "ch4_l20",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Yeh tumhari scooter—\""
+      },
+      {
+        "id": "ch4_l21",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Scooter kal bhi milegi.\""
+      },
+      {
+        "id": "ch4_l22",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Thank you.\""
+      },
+      {
+        "id": "ch4_l23",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "smiling",
+            "position": "right"
+          }
+        ],
+        "text": "\"Baad mein. Pehle chai.\""
+      },
+      {
+        "id": "ch4_l24",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "The billing counter was a window with a sliding glass panel and a queue of people holding plastic files."
+      },
+      {
+        "id": "ch4_l25",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "The clerk counted the notes twice, wet his thumb, and pushed the pile to one side."
+      },
+      {
+        "id": "ch4_l26",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Clerk: \"Twenty-five thousand two hundred.\""
+      },
+      {
+        "id": "ch4_l27",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Thirty hai.\""
+      },
+      {
+        "id": "ch4_l28",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Clerk: \"Do hazaar aath sau kam hai.\""
+      },
+      {
+        "id": "ch4_l29",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Main abhi—\""
+      },
+      {
+        "id": "ch4_l30",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Clerk: \"Deposit pura nahi hua toh ICU charges alag lagenge.\""
+      },
+      {
+        "id": "ch4_l31",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Behind her, someone cleared his throat. A man in a grey hoodie with a hospital lanyard hanging out and a paper cup in one hand. He looked like he had slept in the building."
+      },
+      {
+        "id": "ch4_l32",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kabir",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Bed four?\""
+      },
+      {
+        "id": "ch4_l33",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Haan.\""
+      },
+      {
+        "id": "ch4_l34",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kabir",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Sunita Verma. Kal raat admit hui.\""
+      },
+      {
+        "id": "ch4_l35",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aap kaun hain?\""
+      },
+      {
+        "id": "ch4_l36",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kabir",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kabir. Resident, second floor.\" He lifted the lanyard, then put his hand back in his pocket. \"Deposit ki tension mein ho?\""
+      },
+      {
+        "id": "ch4_l37",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Paisa kal tak.\""
+      },
+      {
+        "id": "ch4_l38",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kabir",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Deposit ek saath nahi dena padta. Billing mein form hai. Two installments.\""
+      },
+      {
+        "id": "ch4_l39",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Ab tak kisi ne nahi bataya.\""
+      },
+      {
+        "id": "ch4_l40",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kabir",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Counter pe likha hai. Chhote font mein.\""
+      },
+      {
+        "id": "ch4_l41",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He took a sip from the cup and made a face. The machine's tea."
+      },
+      {
+        "id": "ch4_l42",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kabir",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aur ek cheez. Doctor se baat karo. Ward ke bahar, gyarah baje. Consent form dega. Aapki mummy ke liye ek procedure hai.\""
+      },
+      {
+        "id": "ch4_l43",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kaunsa procedure?\""
+      },
+      {
+        "id": "ch4_l44",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kabir",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Woh doctor batayega. Main sirf file aage badha raha hoon.\""
+      },
+      {
+        "id": "ch4_l45",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          }
+        ],
+        "text": "He started to go, then turned back. \"Canteen mein do chai chalti hain. Staff rate.\" He said it without smiling, and left."
+      },
+      {
+        "id": "ch4_l46",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "The clerk slid a form under the glass. In the column marked \"relationship\", Sameeksha wrote \"Daughter\"."
+      },
+      {
+        "id": "ch4_l47",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "They let her in for a short while, in a gown that smelled of detergent."
+      },
+      {
+        "id": "ch4_l48",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Mom's eyes were open. They moved to the door when it clicked."
+      },
+      {
+        "id": "ch4_l49",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "mom",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Sameeksha.\""
+      },
+      {
+        "id": "ch4_l50",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Main hoon, Mummy.\""
+      },
+      {
+        "id": "ch4_l51",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "mom",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Papa?\""
+      },
+      {
+        "id": "ch4_l52",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Sameeksha looked at the drip, at the monitor, at the bangle pushed up her mother's arm."
+      },
+      {
+        "id": "ch4_l53",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Unka operation chal raha hai.\""
+      },
+      {
+        "id": "ch4_l54",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sunita watched her."
+      },
+      {
+        "id": "ch4_l55",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "mom",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tum jhooth bol rahi ho.\""
+      },
+      {
+        "id": "ch4_l56",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi.\""
+      },
+      {
+        "id": "ch4_l57",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "mom",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tum jab jhooth bolti ho, tumhara honth—\" She stopped. Her hand moved on the sheet, looking for something."
+      },
+      {
+        "id": "ch4_l58",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Sameeksha put her hand under Mom's. The bangle was cold."
+      },
+      {
+        "id": "ch4_l59",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "mom",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Woh nahi hain, na?\""
+      },
+      {
+        "id": "ch4_l60",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "The monitor beeped. Outside, a trolley went past."
+      },
+      {
+        "id": "ch4_l61",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi.\""
+      },
+      {
+        "id": "ch4_l62",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Mom closed her eyes and didn't open them."
+      },
+      {
+        "id": "ch4_l63",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "mom",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kitne mein?\""
+      },
+      {
+        "id": "ch4_l64",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kya?\""
+      },
+      {
+        "id": "ch4_l65",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "mom",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "sad",
+            "position": "right"
+          }
+        ],
+        "text": "\"ICU.\""
+      },
+      {
+        "id": "ch4_l66",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tees hazaar.\""
+      },
+      {
+        "id": "ch4_l67",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "mom",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Account mein—\" She stopped, because she remembered whose name was on the account, and that she couldn't sign."
+      },
+      {
+        "id": "ch4_l68",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "mom",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Sambhal liya.\""
+      },
+      {
+        "id": "ch4_l69",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "In the corridor, the billing receipt was still in Sameeksha's bag. Paid: twenty-five thousand two hundred. Balance: four thousand eight hundred. Due Friday."
+      },
+      {
+        "id": "ch4_l70",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid was asleep across three chairs, his head on his backpack. A paper cup sat on the floor beside him, empty."
+      },
+      {
+        "id": "ch4_l71",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "She opened the transport company's envelope. The form inside asked for the accident's FIR number. She didn't have the FIR. She didn't have the truck's number. She had a receipt with a balance due, and a phone at fourteen percent."
+      },
+      {
+        "id": "ch4_l72",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "**End of Chapter 4.**"
+      }
+    ]
+  },
+  {
+    "id": "ch5",
+    "number": "05",
+    "title": "Chapter 5",
+    "subtitle": "The List",
+    "publishedAt": "25 Oct 2026",
+    "lines": [
+      {
+        "id": "ch5_l1",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "The medical assistance desk sat at the end of the corridor, past billing, behind a half-door."
+      },
+      {
+        "id": "ch5_l2",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "A woman in a grey saree was typing with two fingers. Her nameplate said M. KULKARNI."
+      },
+      {
+        "id": "ch5_l3",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Bed number?\""
+      },
+      {
+        "id": "ch5_l4",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Four. Sunita Verma.\""
+      },
+      {
+        "id": "ch5_l5",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Kulkarni pulled a file and ran a finger down a list."
+      },
+      {
+        "id": "ch5_l6",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Critical care. Aath din?\""
+      },
+      {
+        "id": "ch5_l7",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aath.\""
+      },
+      {
+        "id": "ch5_l8",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Insurance?\""
+      },
+      {
+        "id": "ch5_l9",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi. Papa ki company se claim—\""
+      },
+      {
+        "id": "ch5_l10",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Claim aaya?\""
+      },
+      {
+        "id": "ch5_l11",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Form aayega.\""
+      },
+      {
+        "id": "ch5_l12",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Kulkarni turned the file around. A list of six documents, typed and photocopied so many times the letters had grey edges."
+      },
+      {
+        "id": "ch5_l13",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Hardship fund. Income certificate, death certificate, ration card, bank statement, case papers.\""
+      },
+      {
+        "id": "ch5_l14",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Death certificate abhi nahi hai. Cremation receipt hai.\""
+      },
+      {
+        "id": "ch5_l15",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Municipal office. Do din. Teen agar Friday ho.\""
+      },
+      {
+        "id": "ch5_l16",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Income certificate? Papa driver the. ITR nahi hai.\""
+      },
+      {
+        "id": "ch5_l17",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Ration card pe category?\""
+      },
+      {
+        "id": "ch5_l18",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"BPL.\""
+      },
+      {
+        "id": "ch5_l19",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Toh panchayat se ban jaayega. Do hafte.\""
+      },
+      {
+        "id": "ch5_l20",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She circled the last line with a red pen: balance ₹4,800 by Friday."
+      },
+      {
+        "id": "ch5_l21",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Fund kitna deta hai?\""
+      },
+      {
+        "id": "ch5_l22",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Case ke hisaab se. Pandrah se pachas hazaar.\""
+      },
+      {
+        "id": "ch5_l23",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Kulkarni looked at her over the file."
+      },
+      {
+        "id": "ch5_l24",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"College jaati ho?\""
+      },
+      {
+        "id": "ch5_l25",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Architecture. Final year.\""
+      },
+      {
+        "id": "ch5_l26",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Attendance ka form alag hai. Condonation.\" She slid a second sheet across."
+      },
+      {
+        "id": "ch5_l27",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kis cheez ka?\""
+      },
+      {
+        "id": "ch5_l28",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Medical certificate. Family ke liye. Principal sign karega.\""
+      },
+      {
+        "id": "ch5_l29",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Prof. Verma.\""
+      },
+      {
+        "id": "ch5_l30",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Woh sign karte hain? Achha.\""
+      },
+      {
+        "id": "ch5_l31",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She said it in a way that meant the opposite."
+      },
+      {
+        "id": "ch5_l32",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Kulkarni stamped the list, then paused."
+      },
+      {
+        "id": "ch5_l33",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Ek baat. Fund tardy hota hai. Deposit late hua toh ICU se step-down mein bhej denge.\""
+      },
+      {
+        "id": "ch5_l34",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Step-down?\""
+      },
+      {
+        "id": "ch5_l35",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Ward. Sasta. Kam monitoring.\""
+      },
+      {
+        "id": "ch5_l36",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Maya understood the sentence from the inside."
+      },
+      {
+        "id": "ch5_l37",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Friday tak ho jaayega.\""
+      },
+      {
+        "id": "ch5_l38",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "smiling",
+            "position": "right"
+          }
+        ],
+        "text": "\"Achha.\""
+      },
+      {
+        "id": "ch5_l39",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "sad",
+            "position": "left"
+          }
+        ],
+        "text": "She sat on the taped chair and read the list twice. Six documents. Two offices. One deadline."
+      },
+      {
+        "id": "ch5_l40",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid had sent a photo: the fridge open, Mom's tiffin in his hand. \"Didi, kha liya.\""
+      },
+      {
+        "id": "ch5_l41",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          }
+        ],
+        "text": "She typed \"Achha\", deleted it, and typed \"Ghar pahunch kar baat karti hoon.\""
+      },
+      {
+        "id": "ch5_l42",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The shop had a rate card taped to the counter: A4 two rupees, A3 five, lamination twenty."
+      },
+      {
+        "id": "ch5_l43",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She counted the pages. Ninety-six rupees."
+      },
+      {
+        "id": "ch5_l44",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Her purse had a hundred and forty."
+      },
+      {
+        "id": "ch5_l45",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The boy ran the copies. The machine gave off a hot, dry smell."
+      },
+      {
+        "id": "ch5_l46",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "While she waited, she saw the notice on the glass: NIGHT STAFF NEEDED. 10 PM TO 6 AM. PLOTTING PRESS."
+      },
+      {
+        "id": "ch5_l47",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Yeh job?\""
+      },
+      {
+        "id": "ch5_l48",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Boy: \"Bhaiya se poochho. Andar.\""
+      },
+      {
+        "id": "ch5_l49",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The press was one room and a loft. A plotter stood against the back wall like a cupboard."
+      },
+      {
+        "id": "ch5_l50",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Batra, in a checked shirt, looked at her college ID, then at her."
+      },
+      {
+        "id": "ch5_l51",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Raat bhar jaag sakti ho?\""
+      },
+      {
+        "id": "ch5_l52",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kar lungi.\""
+      },
+      {
+        "id": "ch5_l53",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Chaar sau pachaas. Roz. Chhutti nahi.\""
+      },
+      {
+        "id": "ch5_l54",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kal se?\""
+      },
+      {
+        "id": "ch5_l55",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aaj se. Register seekh lo. Plotter baad mein.\""
+      },
+      {
+        "id": "ch5_l56",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "He opened a register with a ruled page and wrote her name at the top in blue ink."
+      },
+      {
+        "id": "ch5_l57",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Naam?\""
+      },
+      {
+        "id": "ch5_l58",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Sameeksha Verma.\""
+      },
+      {
+        "id": "ch5_l59",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "smiling",
+            "position": "right"
+          }
+        ],
+        "text": "\"Verma. Theek hai.\""
+      },
+      {
+        "id": "ch5_l60",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The plotter was taller than her. It smelled of warm plastic and dust."
+      },
+      {
+        "id": "ch5_l61",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "**End of Chapter 5.**"
+      }
+    ]
+  },
+  {
+    "id": "ch6",
+    "number": "06",
+    "title": "Chapter 6",
+    "subtitle": "Seventy-Five Percent",
+    "publishedAt": "29 Oct 2026",
+    "lines": [
+      {
+        "id": "ch6_l1",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "sad",
+            "position": "left"
+          }
+        ],
+        "text": "The studio smelled of turpentine and old tea. Her drafting table had been moved to the corner, under the dead tube light."
+      },
+      {
+        "id": "ch6_l2",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya had kept her sheets flat under the board, a brick on each corner."
+      },
+      {
+        "id": "ch6_l3",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Do din hain. Site analysis adhoora hai.\""
+      },
+      {
+        "id": "ch6_l4",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Pata hai.\""
+      },
+      {
+        "id": "ch6_l5",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya pushed a cutting chai across the table without asking."
+      },
+      {
+        "id": "ch6_l6",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Prof. Verma's cabin had a glass wall. He waved her in without looking up."
+      },
+      {
+        "id": "ch6_l7",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Attendance.\""
+      },
+      {
+        "id": "ch6_l8",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Sir—\""
+      },
+      {
+        "id": "ch6_l9",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Chausath percent.\""
+      },
+      {
+        "id": "ch6_l10",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Family emergency thi.\""
+      },
+      {
+        "id": "ch6_l11",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Har kisi ki hoti hai. Form laao. Medical certificate. Principal ka signature.\""
+      },
+      {
+        "id": "ch6_l12",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Medical assistance office se list mili hai.\""
+      },
+      {
+        "id": "ch6_l13",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Toh list dikhao.\""
+      },
+      {
+        "id": "ch6_l14",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He read it, mouth moving over the words."
+      },
+      {
+        "id": "ch6_l15",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Condonation milega. Par attendance se stipend bandh hai.\""
+      },
+      {
+        "id": "ch6_l16",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Stipend?\""
+      },
+      {
+        "id": "ch6_l17",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Merit installment. Chaar hazaar. Last month se ruka hua hai.\""
+      },
+      {
+        "id": "ch6_l18",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kyun?\""
+      },
+      {
+        "id": "ch6_l19",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kyunki attendance sixty-five se neeche hai. Rule mera nahi hai.\""
+      },
+      {
+        "id": "ch6_l20",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Condonation ke baad?\""
+      },
+      {
+        "id": "ch6_l21",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Release ho jaayega. Ek hafte mein.\""
+      },
+      {
+        "id": "ch6_l22",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Four thousand. Almost the balance."
+      },
+      {
+        "id": "ch6_l23",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Lekin condonation ke liye jury draft chahiye. Poora. Site analysis, sun path, section.\""
+      },
+      {
+        "id": "ch6_l24",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kab tak?\""
+      },
+      {
+        "id": "ch6_l25",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Shukravaar. Uske baad main chhutti pe hoon.\""
+      },
+      {
+        "id": "ch6_l26",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Sir, main night—\""
+      },
+      {
+        "id": "ch6_l27",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She stopped."
+      },
+      {
+        "id": "ch6_l28",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Night kya?\""
+      },
+      {
+        "id": "ch6_l29",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kuch nahi.\""
+      },
+      {
+        "id": "ch6_l30",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Verma looked at her for a moment. Then he pulled a leave form from his drawer and signed it."
+      },
+      {
+        "id": "ch6_l31",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Yeh hospital ke liye. Attendance ke liye nahi.\""
+      },
+      {
+        "id": "ch6_l32",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Thank you, sir.\""
+      },
+      {
+        "id": "ch6_l33",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Draft kharab hua toh sign nahi karunga.\""
+      },
+      {
+        "id": "ch6_l34",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She worked at the corner table. The studio emptied. The tube light above her buzzed."
+      },
+      {
+        "id": "ch6_l35",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya stayed. Aarav came at seven with printouts and two vada pav."
+      },
+      {
+        "id": "ch6_l36",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Site analysis ke liye survey number chahiye. Municipal site se mil jaayega.\""
+      },
+      {
+        "id": "ch6_l37",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kal subah.\""
+      },
+      {
+        "id": "ch6_l38",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Main le aata hoon. Tu draft kar.\""
+      },
+      {
+        "id": "ch6_l39",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He had already written the survey number on a sticky note."
+      },
+      {
+        "id": "ch6_l40",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "At 9:30 she packed her sheets and took the bus to the press."
+      },
+      {
+        "id": "ch6_l41",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "The watchman at the gate asked, \"Didi, itni raat?\""
+      },
+      {
+        "id": "ch6_l42",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kaam hai.\""
+      },
+      {
+        "id": "ch6_l43",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Batra showed her the register: job number, client, paper size, rate."
+      },
+      {
+        "id": "ch6_l44",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Ek galti? Print dobara. Paisa tumhara.\""
+      },
+      {
+        "id": "ch6_l45",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Her first plot ran at 11:40. The machine pulled the sheet slowly, like it had all the time in the world."
+      },
+      {
+        "id": "ch6_l46",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "At two in the morning she opened her drafting sheet on the counter between jobs."
+      },
+      {
+        "id": "ch6_l47",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The sun-path diagram came out wrong twice. The third time, the angle sat right."
+      },
+      {
+        "id": "ch6_l48",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She fell asleep at five with her cheek on the tracing paper."
+      },
+      {
+        "id": "ch6_l49",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Batra woke her with a cup of tea."
+      },
+      {
+        "id": "ch6_l50",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aaj ki tankhwah. Kal se late mat aana.\""
+      },
+      {
+        "id": "ch6_l51",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Four hundred fifty rupees, folded once."
+      },
+      {
+        "id": "ch6_l52",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She put them in an envelope and wrote ICU on the flap."
+      },
+      {
+        "id": "ch6_l53",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "**End of Chapter 6.**"
+      }
+    ]
+  },
+  {
+    "id": "ch7",
+    "number": "07",
+    "title": "Chapter 7",
+    "subtitle": "Night Shift",
+    "publishedAt": "1 Nov 2026",
+    "lines": [
+      {
+        "id": "ch7_l1",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The press was one room and a loft. The plotter stood against the back wall like a cupboard."
+      },
+      {
+        "id": "ch7_l2",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "Rules taped above the counter: no sleeping, no phone on the counter, no friends."
+      },
+      {
+        "id": "ch7_l3",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She wrote the first job in the register. A1 sheets, a firm in Andheri, six copies."
+      },
+      {
+        "id": "ch7_l4",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The plotter's arm moved. She watched it the way you watch a ceiling fan."
+      },
+      {
+        "id": "ch7_l5",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "At 12:20 a boy came with a thesis to bind. He had circles under his eyes."
+      },
+      {
+        "id": "ch7_l6",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Boy: \"Kal submission hai.\""
+      },
+      {
+        "id": "ch7_l7",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She bound it, charged him a hundred eighty, wrote the entry."
+      },
+      {
+        "id": "ch7_l8",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "He left. The shutter came halfway down. Batra slept in the loft."
+      },
+      {
+        "id": "ch7_l9",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "At 1:10 her phone lit. Sid: \"Didi, aunty ne khana bheja. Main kha liya.\""
+      },
+      {
+        "id": "ch7_l10",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She called. He picked up on the first ring."
+      },
+      {
+        "id": "ch7_l11",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tum kab aaogi?\""
+      },
+      {
+        "id": "ch7_l12",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Subah. Darwaza lock kar. Chain laga.\""
+      },
+      {
+        "id": "ch7_l13",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Laga diya.\""
+      },
+      {
+        "id": "ch7_l14",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Homework?\""
+      },
+      {
+        "id": "ch7_l15",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Ho gaya.\""
+      },
+      {
+        "id": "ch7_l16",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "A pause. The plotter hummed."
+      },
+      {
+        "id": "ch7_l17",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Didi, Papa ka charger mil gaya.\""
+      },
+      {
+        "id": "ch7_l18",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Rakh le.\""
+      },
+      {
+        "id": "ch7_l19",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Charge kar diya. Sau percent.\""
+      },
+      {
+        "id": "ch7_l20",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "She didn't know what to say to that, so she told him to sleep."
+      },
+      {
+        "id": "ch7_l21",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She kept the phone face up on the stool. Hospital, then home, then college."
+      },
+      {
+        "id": "ch7_l22",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "At three the power went. The plotter stopped mid-sheet."
+      },
+      {
+        "id": "ch7_l23",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Batra came down with a torch. \"Inverter. Do minute.\""
+      },
+      {
+        "id": "ch7_l24",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The emergency light came on. She finished the sheet by its white glow."
+      },
+      {
+        "id": "ch7_l25",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "At 4:30 a man in a taxi uniform asked for two hundred visiting cards."
+      },
+      {
+        "id": "ch7_l26",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He read the proof aloud: \"Ramesh Yadav. Driver.\""
+      },
+      {
+        "id": "ch7_l27",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She printed them. He counted the cards twice, like the attendant at the hospital."
+      },
+      {
+        "id": "ch7_l28",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "At 5:40 she swept the floor. Batra counted ₹450 into her hand."
+      },
+      {
+        "id": "ch7_l29",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kal aaogi?\""
+      },
+      {
+        "id": "ch7_l30",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aaungi.\""
+      },
+      {
+        "id": "ch7_l31",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The 6:10 bus was full of people asleep sitting up."
+      },
+      {
+        "id": "ch7_l32",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She got a seat by the window and closed her eyes before the first stop."
+      },
+      {
+        "id": "ch7_l33",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She woke at the depot, two stops past hers, and walked back."
+      },
+      {
+        "id": "ch7_l34",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid had left for school. A plate covered with a bowl sat on the table: two parathas."
+      },
+      {
+        "id": "ch7_l35",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "The house was clean. He had washed the cups and put them upside down."
+      },
+      {
+        "id": "ch7_l36",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "She ate standing at the counter, then opened her drafting sheet on the table."
+      },
+      {
+        "id": "ch7_l37",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Her eyes kept closing. She stood at the drafting table instead of sitting."
+      },
+      {
+        "id": "ch7_l38",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya put a steel tumbler of coffee in front of her without a word."
+      },
+      {
+        "id": "ch7_l39",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Raat mein kya karti hai?\""
+      },
+      {
+        "id": "ch7_l40",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Printing.\""
+      },
+      {
+        "id": "ch7_l41",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kahan?\""
+      },
+      {
+        "id": "ch7_l42",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Hospital ke paas.\""
+      },
+      {
+        "id": "ch7_l43",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya looked at the circles under her eyes and didn't ask again."
+      },
+      {
+        "id": "ch7_l44",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "At four, Prof. Verma walked past her table, stopped, and looked at the half-finished site plan."
+      },
+      {
+        "id": "ch7_l45",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "verma",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Sun path galat hai. Uttar disha ulti hai.\""
+      },
+      {
+        "id": "ch7_l46",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He walked on."
+      },
+      {
+        "id": "ch7_l47",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She turned the sheet around. He was right."
+      },
+      {
+        "id": "ch7_l48",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          },
+          {
+            "charId": "verma",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "She erased the whole arc and started again. The coffee went cold beside her."
+      },
+      {
+        "id": "ch7_l49",
+        "bg": "studio",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "At 8:45 she packed the sheet, caught the bus, and was behind the press counter by 10:05."
+      },
+      {
+        "id": "ch7_l50",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Batra looked at the clock, then at her, and said nothing."
+      },
+      {
+        "id": "ch7_l51",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "She opened the register to a fresh page and wrote the date."
+      },
+      {
+        "id": "ch7_l52",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "**End of Chapter 7.**"
+      }
+    ]
+  },
+  {
+    "id": "ch8",
+    "number": "08",
+    "title": "Chapter 8",
+    "subtitle": "Half a Number",
+    "publishedAt": "5 Nov 2026",
+    "lines": [
+      {
+        "id": "ch8_l1",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The traffic police station was one room with a ceiling fan and a board of faded notices."
+      },
+      {
+        "id": "ch8_l2",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The constable at the counter was eating from a steel tiffin."
+      },
+      {
+        "id": "ch8_l3",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Bypass accident. Pandrah tareekh. Deepak Verma.\""
+      },
+      {
+        "id": "ch8_l4",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Constable: \"FIR number?\""
+      },
+      {
+        "id": "ch8_l5",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"FIR nahi hai. Complaint karni hai.\""
+      },
+      {
+        "id": "ch8_l6",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "He put down the tiffin and opened a register with a cloth cover."
+      },
+      {
+        "id": "ch8_l7",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Constable: \"Truck ka number?\""
+      },
+      {
+        "id": "ch8_l8",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Aadha. MH 12 ke baad do ank.\""
+      },
+      {
+        "id": "ch8_l9",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She put the transport company's paper on the counter."
+      },
+      {
+        "id": "ch8_l10",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Constable: \"Aadhe number se gaadi nahi milti.\""
+      },
+      {
+        "id": "ch8_l11",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Toll plaza hai do kilometre pehle. Camera—\""
+      },
+      {
+        "id": "ch8_l12",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Constable: \"Camera ke liye written request. Uske liye FIR.\""
+      },
+      {
+        "id": "ch8_l13",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Toh FIR likh dijiye.\""
+      },
+      {
+        "id": "ch8_l14",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Constable: \"Bina number, bina gaadi? 'Unknown vehicle' likh sakta hoon.\""
+      },
+      {
+        "id": "ch8_l15",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Likh dijiye.\""
+      },
+      {
+        "id": "ch8_l16",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He wrote slowly, asking for spellings. The fan clicked at every turn."
+      },
+      {
+        "id": "ch8_l17",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Constable: \"Aapka number. Address. Papa ka Aadhaar.\""
+      },
+      {
+        "id": "ch8_l18",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She gave the details. Her voice caught on \"deceased\" and she said it again, flat."
+      },
+      {
+        "id": "ch8_l19",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He stamped it. \"Investigation officer ko dikhana. Woh toll ka request bhejega.\""
+      },
+      {
+        "id": "ch8_l20",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "\"Kitne din?\""
+      },
+      {
+        "id": "ch8_l21",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Constable: \"Do hafte. Agar file aage badhi toh.\""
+      },
+      {
+        "id": "ch8_l22",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The toll office was a glass box over the lanes. A supervisor in a navy sweater listened with his arms folded."
+      },
+      {
+        "id": "ch8_l23",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Supervisor: \"Footage thirty days rakhte hain. Pandrah tareekh ka?\""
+      },
+      {
+        "id": "ch8_l24",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Haan.\""
+      },
+      {
+        "id": "ch8_l25",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Supervisor: \"Mil jaana chahiye. Police letter laao.\""
+      },
+      {
+        "id": "ch8_l26",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "\"Letter ka wait kar rahi hoon.\""
+      },
+      {
+        "id": "ch8_l27",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "Supervisor: \"Toh wait karo. Main apni marzi se nahi de sakta.\""
+      },
+      {
+        "id": "ch8_l28",
+        "bg": "police_station",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "She stood at the window and watched cars pay and pass. None of them stopped."
+      },
+      {
+        "id": "ch8_l29",
+        "bg": "municipal_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The municipal office queue started on the stairs and ended at a counter with a broken fan."
+      },
+      {
+        "id": "ch8_l30",
+        "bg": "municipal_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "Form 14. Fee ten rupees. Death summary, cremation receipt, Aadhaar copies."
+      },
+      {
+        "id": "ch8_l31",
+        "bg": "municipal_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "The clerk said the doctor's signature was missing."
+      },
+      {
+        "id": "ch8_l32",
+        "bg": "municipal_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Hospital ne diya hai.\""
+      },
+      {
+        "id": "ch8_l33",
+        "bg": "municipal_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Clerk: \"Doctor ka stamp chahiye. Yeh summary hai.\""
+      },
+      {
+        "id": "ch8_l34",
+        "bg": "municipal_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Another counter, another queue. She got the stamp at 4:40, after the certificate counter had closed."
+      },
+      {
+        "id": "ch8_l35",
+        "bg": "municipal_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          }
+        ],
+        "text": "She sat on the steps and laughed once, without sound."
+      },
+      {
+        "id": "ch8_l36",
+        "bg": "municipal_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "An old man beside her was eating peanuts from a paper cone. He offered her some. She took two."
+      },
+      {
+        "id": "ch8_l37",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The transport office was above a tyre shop. The man from the cremation ground recognized her at the stairs."
+      },
+      {
+        "id": "ch8_l38",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"FIR?\""
+      },
+      {
+        "id": "ch8_l39",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She put the complaint copy on the desk."
+      },
+      {
+        "id": "ch8_l40",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"Unknown vehicle. Claim chalega, par delay hoga.\""
+      },
+      {
+        "id": "ch8_l41",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "\"Kitna delay?\""
+      },
+      {
+        "id": "ch8_l42",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"Do mahine. Ya chhah.\""
+      },
+      {
+        "id": "ch8_l43",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "\"Aur kuch?\""
+      },
+      {
+        "id": "ch8_l44",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"Death certificate. Original.\""
+      },
+      {
+        "id": "ch8_l45",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Kal aa jaayega.\""
+      },
+      {
+        "id": "ch8_l46",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"Aur ek baat. Company ki taraf se koi galti nahi thi—yeh likhwa lena.\""
+      },
+      {
+        "id": "ch8_l47",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          }
+        ],
+        "text": "\"Kyun?\""
+      },
+      {
+        "id": "ch8_l48",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"Toh claim reject na ho.\""
+      },
+      {
+        "id": "ch8_l49",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He wrote a phone number on the back of a visiting card and slid it across."
+      },
+      {
+        "id": "ch8_l50",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Man: \"Yeh surveyor ka hai. Usse pehle baat kar lena. Woh file jaldi aage badhata hai.\""
+      },
+      {
+        "id": "ch8_l51",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She walked down the tyre-smelling stairs with three copies of a complaint that named no one."
+      },
+      {
+        "id": "ch8_l52",
+        "bg": "bank_office",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "**End of Chapter 8.**"
+      }
+    ]
+  },
+  {
+    "id": "ch9",
+    "number": "09",
+    "title": "Chapter 9",
+    "subtitle": "Dinner at Two",
+    "publishedAt": "8 Nov 2026",
+    "lines": [
+      {
+        "id": "ch9_l1",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya and Aarav came at 10:45 with a tiffin wrapped in newspaper and a bottle of water."
+      },
+      {
+        "id": "ch9_l2",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Batra looked at them over his register. \"Customers?\""
+      },
+      {
+        "id": "ch9_l3",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Mere dost.\""
+      },
+      {
+        "id": "ch9_l4",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Dost kaam ke baad.\""
+      },
+      {
+        "id": "ch9_l5",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "They sat on the kerb outside. The shutter was half down. The plotter hummed behind them."
+      },
+      {
+        "id": "ch9_l6",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya opened the tiffin: parathas, aloo, a small box of pickle."
+      },
+      {
+        "id": "ch9_l7",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kha. Warna main yahin baith jaungi.\""
+      },
+      {
+        "id": "ch9_l8",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Ek minute. Sheet nikal rahi hai.\""
+      },
+      {
+        "id": "ch9_l9",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Aarav looked at the press, the register, the rate list on the wall."
+      },
+      {
+        "id": "ch9_l10",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tum yahan raat bhar akeli ho?\""
+      },
+      {
+        "id": "ch9_l11",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Batra sir upar hain.\""
+      },
+      {
+        "id": "ch9_l12",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Woh so rahe hain.\""
+      },
+      {
+        "id": "ch9_l13",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Toh main jaag rahi hoon.\""
+      },
+      {
+        "id": "ch9_l14",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya's jaw did the thing it did before she cried. She got up and walked to the end of the lane."
+      },
+      {
+        "id": "ch9_l15",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Aarav pretended not to see."
+      },
+      {
+        "id": "ch9_l16",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Complaint copy dekhni hai?\""
+      },
+      {
+        "id": "ch9_l17",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She gave him the police complaint. He read it under the streetlight."
+      },
+      {
+        "id": "ch9_l18",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Yahan 'unknown vehicle' likha hai. Toll ka letter aaya?\""
+      },
+      {
+        "id": "ch9_l19",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi.\""
+      },
+      {
+        "id": "ch9_l20",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Main follow-up karunga. Mere mama lawyer hain. Unko pata hai kaise likhna hai.\""
+      },
+      {
+        "id": "ch9_l21",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tumhe time—\""
+      },
+      {
+        "id": "ch9_l22",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Mere paas time hai. Tumhare paas nahi.\""
+      },
+      {
+        "id": "ch9_l23",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She didn't have an answer for that."
+      },
+      {
+        "id": "ch9_l24",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Priya came back with her eyes dry and a plan."
+      },
+      {
+        "id": "ch9_l25",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Hospital ke din. Main Monday se Thursday lungi. Aarav weekend.\""
+      },
+      {
+        "id": "ch9_l26",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Zaroorat nahi—\""
+      },
+      {
+        "id": "ch9_l27",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Maya. Tu bas aayegi. Baaki hum dekhenge.\""
+      },
+      {
+        "id": "ch9_l28",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Main sab sambhal sakti hoon.\""
+      },
+      {
+        "id": "ch9_l29",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "priya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Pata hai. Hum sirf saath baithne aaye hain.\""
+      },
+      {
+        "id": "ch9_l30",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "sad",
+            "position": "left"
+          }
+        ],
+        "text": "The plotter stopped. The press went quiet. Sameeksha ate the first paratha without tasting it."
+      },
+      {
+        "id": "ch9_l31",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Stipend ka kya hua?\""
+      },
+      {
+        "id": "ch9_l32",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Verma ke paas file hai. Attendance ka issue.\""
+      },
+      {
+        "id": "ch9_l33",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Attendance ki copy nikaal. Main dekhta hoon.\""
+      },
+      {
+        "id": "ch9_l34",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tu architecture padhta hai?\""
+      },
+      {
+        "id": "ch9_l35",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "aarav",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "aarav",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi. Par rules padhna aata hai.\""
+      },
+      {
+        "id": "ch9_l36",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "priya",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "They left at 1:30. Priya hugged her and held on a second too long."
+      },
+      {
+        "id": "ch9_l37",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "On the kerb, a steel tiffin and a sticky note: \"Subah seedha ghar ja. College mat ja.\""
+      },
+      {
+        "id": "ch9_l38",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She read it twice, then put it in her bag with the receipt."
+      },
+      {
+        "id": "ch9_l39",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Inside, Batra was awake, making tea on a small stove."
+      },
+      {
+        "id": "ch9_l40",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tumhare dost achhe hain.\""
+      },
+      {
+        "id": "ch9_l41",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Hain.\""
+      },
+      {
+        "id": "ch9_l42",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Raat mein aate rahenge?\""
+      },
+      {
+        "id": "ch9_l43",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi.\""
+      },
+      {
+        "id": "ch9_l44",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "batra",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "batra",
+            "expression": "smiling",
+            "position": "right"
+          }
+        ],
+        "text": "\"Achha. Paper khatam ho raha hai. Subah naya roll kholna.\""
+      },
+      {
+        "id": "ch9_l45",
+        "bg": "print_shop",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He gave her a cup of tea. It was too sweet."
+      },
+      {
+        "id": "ch9_l46",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "She got home at 6:50. Sid was knotting his tie in the mirror."
+      },
+      {
+        "id": "ch9_l47",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aaj school mein annual day hai. Tum aaogi?\""
+      },
+      {
+        "id": "ch9_l48",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kis time?\""
+      },
+      {
+        "id": "ch9_l49",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Chaar baje.\""
+      },
+      {
+        "id": "ch9_l50",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "She had a jury draft due at four and a shift at ten."
+      },
+      {
+        "id": "ch9_l51",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aaungi.\""
+      },
+      {
+        "id": "ch9_l52",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "smiling",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid grinned and ran out with his tie crooked."
+      },
+      {
+        "id": "ch9_l53",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "She sat on the floor and opened the drafting sheet. The sun path was still wrong."
+      },
+      {
+        "id": "ch9_l54",
+        "bg": "kitchen",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "**End of Chapter 9.**"
+      }
+    ]
+  },
+  {
+    "id": "ch10",
+    "number": "10",
+    "title": "Chapter 10",
+    "subtitle": "Four Thousand Eight Hundred",
+    "publishedAt": "12 Nov 2026",
+    "lines": [
+      {
+        "id": "ch10_l1",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She counted on the bed: six nights at four hundred fifty, and fifteen hundred from her drawing board."
+      },
+      {
+        "id": "ch10_l2",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The board had gone to a first-year. He had asked why she was selling it."
+      },
+      {
+        "id": "ch10_l3",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "\"Upgrade kar rahi hoon.\""
+      },
+      {
+        "id": "ch10_l4",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The lie sat in her mouth like a coin."
+      },
+      {
+        "id": "ch10_l5",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She counted again. Four thousand eight hundred. Exactly."
+      },
+      {
+        "id": "ch10_l6",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Sid watched from the door."
+      },
+      {
+        "id": "ch10_l7",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Stipend aaya?\""
+      },
+      {
+        "id": "ch10_l8",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi. Abhi nahi.\""
+      },
+      {
+        "id": "ch10_l9",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "leo",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Toh?\""
+      },
+      {
+        "id": "ch10_l10",
+        "bg": "bedroom",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kamaya.\""
+      },
+      {
+        "id": "ch10_l11",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          }
+        ],
+        "text": "At 9:10 there was no queue at billing. The same clerk, the same glass panel."
+      },
+      {
+        "id": "ch10_l12",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She put the notes on the counter. He counted them twice."
+      },
+      {
+        "id": "ch10_l13",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Clerk: \"Four thousand eight hundred.\""
+      },
+      {
+        "id": "ch10_l14",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Poora hai?\""
+      },
+      {
+        "id": "ch10_l15",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Clerk: \"Poora hai.\""
+      },
+      {
+        "id": "ch10_l16",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He stamped the receipt and pushed it under the glass. PAID."
+      },
+      {
+        "id": "ch10_l17",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "leo",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Copy?\""
+      },
+      {
+        "id": "ch10_l18",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Clerk: \"Ek copy. Doosri hospital ke file mein.\""
+      },
+      {
+        "id": "ch10_l19",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She folded her copy along the crease and put it in the envelope marked ICU."
+      },
+      {
+        "id": "ch10_l20",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Mrs. Kulkarni's half-door was open. Sameeksha put the receipt on her desk."
+      },
+      {
+        "id": "ch10_l21",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Deposit clear?\""
+      },
+      {
+        "id": "ch10_l22",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Haan.\""
+      },
+      {
+        "id": "ch10_l23",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Documents?\""
+      },
+      {
+        "id": "ch10_l24",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Death certificate kal. Income certificate parso. Bank statement mangwa rahi hoon.\""
+      },
+      {
+        "id": "ch10_l25",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Kulkarni wrote the dates in the file."
+      },
+      {
+        "id": "ch10_l26",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "serious",
+            "position": "right"
+          }
+        ],
+        "text": "\"Fund form Friday tak. Late hua toh agle mahine.\""
+      },
+      {
+        "id": "ch10_l27",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aa jaayega.\""
+      },
+      {
+        "id": "ch10_l28",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Aur beta—\" she looked up. \"Night job chhodne ka soch rahi ho?\""
+      },
+      {
+        "id": "ch10_l29",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nahi.\""
+      },
+      {
+        "id": "ch10_l30",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kulkarni",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "smiling",
+            "position": "right"
+          }
+        ],
+        "text": "\"Achha.\""
+      },
+      {
+        "id": "ch10_l31",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Her face didn't change, but she wrote something in the margin and underlined it."
+      },
+      {
+        "id": "ch10_l32",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The ICU window was open for the evening round. Sameeksha stood at the glass with the receipt."
+      },
+      {
+        "id": "ch10_l33",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Bed 4. Mom's hair had been braided by a nurse, neatly, against the pillow."
+      },
+      {
+        "id": "ch10_l34",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Mummy. Aaj maine payment kiya. Apne paise se.\""
+      },
+      {
+        "id": "ch10_l35",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She held the receipt flat against the glass."
+      },
+      {
+        "id": "ch10_l36",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Chaar hazaar aath sau. Poora tees hazaar ho gaya.\""
+      },
+      {
+        "id": "ch10_l37",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Mom didn't move. The monitor drew its line."
+      },
+      {
+        "id": "ch10_l38",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "worried",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Sid school mein first aaya. Annual day tha. Main nahi gayi. Usko pata hai kyun.\""
+      },
+      {
+        "id": "ch10_l39",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Priya roz aa rahi hai. Aarav police station ja raha hai.\""
+      },
+      {
+        "id": "ch10_l40",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Kabir—\""
+      },
+      {
+        "id": "ch10_l41",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "She stopped. She didn't know why she had said his name."
+      },
+      {
+        "id": "ch10_l42",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The nurse at the desk looked up."
+      },
+      {
+        "id": "ch10_l43",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "serious",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Doctor Kabir. Woh resident hai. Billing ka form usne bataya.\""
+      },
+      {
+        "id": "ch10_l44",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Mom's hand lay on the sheet, the bangle pushed up her arm."
+      },
+      {
+        "id": "ch10_l45",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Sameeksha put two fingers against the glass, where Mom's hand would be."
+      },
+      {
+        "id": "ch10_l46",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Tum bas aankh kholo. Baaki main dekh lungi.\""
+      },
+      {
+        "id": "ch10_l47",
+        "bg": "icu",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "The monitor beeped. Then, under the sheet, Mom's fingers moved."
+      },
+      {
+        "id": "ch10_l48",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Nurse—\""
+      },
+      {
+        "id": "ch10_l49",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kulkarni",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "The nurse came. She looked at the hand, then at the monitor, then called for the resident."
+      },
+      {
+        "id": "ch10_l50",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "Nurse: \"Dr. Sen, bed four.\""
+      },
+      {
+        "id": "ch10_l51",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "Kabir came down the corridor at a run, lanyard flying."
+      },
+      {
+        "id": "ch10_l52",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "kabir",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "worried",
+            "position": "right"
+          }
+        ],
+        "text": "\"Bed four?\""
+      },
+      {
+        "id": "ch10_l53",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": "maya",
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          },
+          {
+            "charId": "kabir",
+            "expression": "calm",
+            "position": "right"
+          }
+        ],
+        "text": "\"Haan.\""
+      },
+      {
+        "id": "ch10_l54",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "He was through the door before she finished the word."
+      },
+      {
+        "id": "ch10_l55",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "shocked",
+            "position": "left"
+          }
+        ],
+        "text": "Through the glass, his hand was on Mom's wrist, counting. Sameeksha stood with the receipt pressed to her chest and waited."
+      },
+      {
+        "id": "ch10_l56",
+        "bg": "hospital_corridor",
+        "weather": "cloudy",
+        "bgm": "auto",
+        "speaker": null,
+        "stageChars": [
+          {
+            "charId": "maya",
+            "expression": "calm",
+            "position": "left"
+          }
+        ],
+        "text": "**End of Chapter 10.**"
+      }
+    ]
+  }
 ];

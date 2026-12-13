@@ -2,12 +2,18 @@ import React, { useMemo, useState } from 'react';
 
 const AI_SCENE_BACKGROUNDS = {
   bedroom: '/assets/backgrounds/bedroom-dawn.jpg',
-  kitchen: '/assets/backgrounds/kitchen.jpg',
-  studio: '/assets/backgrounds/studio.jpg',
-  cafeteria: '/assets/backgrounds/cafeteria.jpg',
+  kitchen: '/assets/backgrounds/kitchen.png',
+  studio: '/assets/backgrounds/studio.png',
+  cafeteria: '/assets/backgrounds/cafeteria.png',
   icu: '/assets/backgrounds/icu.jpg',
-  hospital_corridor: '/assets/backgrounds/hospital-corridor.jpg',
+  hospital_corridor: '/assets/backgrounds/hospital-corridor.png',
+  cremation_ground: '/assets/backgrounds/Cremation_site.png',
+  bank_office: '/assets/backgrounds/bank-office.png',
   highway_rain: '/assets/backgrounds/highway-rain.jpg',
+  print_shop: '/assets/backgrounds/print_shop.png',
+  police_station: '/assets/backgrounds/police_station.png',
+  municipal_office: '/assets/backgrounds/municipal_office.png',
+  site_plot: '/assets/backgrounds/site_plot.png',
 };
 
 const SCENE_LIGHTING = {
@@ -35,9 +41,33 @@ const SCENE_LIGHTING = {
     beam: 'radial-gradient(ellipse at 50% 20%, rgba(186, 230, 253, 0.18), transparent 62%)',
     dustColor: '#e0f2fe',
   },
+  cremation_ground: {
+    beam: 'radial-gradient(ellipse at 58% 24%, rgba(251, 191, 36, 0.16), transparent 64%)',
+    dustColor: '#e7e5e4',
+  },
+  bank_office: {
+    beam: 'radial-gradient(ellipse at 46% 22%, rgba(226, 232, 240, 0.16), transparent 62%)',
+    dustColor: '#e2e8f0',
+  },
   highway_rain: {
     beam: 'radial-gradient(ellipse at 50% 30%, rgba(148, 163, 184, 0.14), transparent 62%)',
     dustColor: '#cbd5e1',
+  },
+  print_shop: {
+    beam: 'radial-gradient(ellipse at 58% 24%, rgba(251, 191, 36, 0.2), transparent 64%)',
+    dustColor: '#fde68a',
+  },
+  police_station: {
+    beam: 'radial-gradient(ellipse at 50% 20%, rgba(203, 213, 225, 0.16), transparent 62%)',
+    dustColor: '#e2e8f0',
+  },
+  municipal_office: {
+    beam: 'radial-gradient(ellipse at 65% 24%, rgba(253, 224, 71, 0.18), transparent 64%)',
+    dustColor: '#fef08a',
+  },
+  site_plot: {
+    beam: 'radial-gradient(ellipse at 52% 20%, rgba(148, 163, 184, 0.18), transparent 64%)',
+    dustColor: '#e7e5e4',
   },
 };
 
