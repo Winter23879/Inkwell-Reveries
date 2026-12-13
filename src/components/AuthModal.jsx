@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { supabase } from '../lib/supabase';
+import { InkDropMascot } from './InkDropMascot';
 
 export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) {
   const [tab, setTab] = useState(initialTab); // 'login' | 'signup' | 'otp-login' | 'verify-otp' | 'forgot-password' | 'set-password'
@@ -14,6 +15,7 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [infoMsg, setInfoMsg] = useState('');
+  const [passwordFocused, setPasswordFocused] = useState(false);
 
   if (!open) return null;
 
@@ -242,29 +244,40 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
         aria-modal="true"
         aria-labelledby="auth-dialog-title"
       >
-        <div className="relative z-10">
+        <div
+          className="relative z-10"
+          onFocusCapture={(e) => {
+            if (e.target?.type === 'password') setPasswordFocused(true);
+          }}
+          onBlurCapture={(e) => {
+            if (e.target?.type === 'password') setPasswordFocused(false);
+          }}
+        >
           <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="ir-eyebrow" style={{ marginBottom: '0.55rem' }}>
-                Reader Pass
-              </p>
-              <h2
-                id="auth-dialog-title"
-                className="ir-heading"
-                style={{ fontSize: '1.85rem', margin: 0 }}
-              >
-                {tab === 'signup'
-                  ? 'Register as a Reader'
-                  : tab === 'verify-otp'
-                  ? 'Verify Your Address'
-                  : tab === 'otp-login'
-                  ? 'Sign In by Email'
-                  : tab === 'forgot-password'
-                  ? 'Reset Your Password'
-                  : tab === 'set-password'
-                  ? 'Choose a New Password'
-                  : 'Sign In'}
-              </h2>
+            <div className="flex items-center gap-3.5">
+              <InkDropMascot hideEyes={passwordFocused} size={46} />
+              <div>
+                <p className="ir-eyebrow" style={{ marginBottom: '0.55rem' }}>
+                  Reader Pass
+                </p>
+                <h2
+                  id="auth-dialog-title"
+                  className="ir-heading"
+                  style={{ fontSize: '1.85rem', margin: 0 }}
+                >
+                  {tab === 'signup'
+                    ? 'Register as a Reader'
+                    : tab === 'verify-otp'
+                    ? 'Verify Your Address'
+                    : tab === 'otp-login'
+                    ? 'Sign In by Email'
+                    : tab === 'forgot-password'
+                    ? 'Reset Your Password'
+                    : tab === 'set-password'
+                    ? 'Choose a New Password'
+                    : 'Sign In'}
+                </h2>
+              </div>
             </div>
             <button
               type="button"
