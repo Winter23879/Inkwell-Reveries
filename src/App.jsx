@@ -1329,7 +1329,7 @@ export default function App() {
                   {totalWorksCount === 2 ? 'Two stories' : `${totalWorksCount} works in the press`}
                 </h2>
                 <p className="mt-2.5" style={{ color: 'var(--ink-soft)' }}>
-                  Cold Filter Coffee is {featuredChapters.length || 30} chapters in; Blueprints for Tomorrow is the one with rain and sound.
+                  Cold Filter Coffee is {featuredChapters.length || 30} chapters in, published a chapter at a time.
                 </p>
               </div>
 
@@ -1374,32 +1374,34 @@ export default function App() {
                   );
                 })}
 
-                <button
-                  type="button"
-                  onClick={() => openBlueprintsChapter(chapterIdx, safeLineIdx)}
-                  className="ir-story-card"
-                >
-                  <div className="ir-story-card__cover ir-story-card__cover--art">
-                    <img
-                      src={blueprintsCover}
-                      alt="Blueprints for Tomorrow book cover by Winter"
-                    />
-                  </div>
-                  <div className="ir-story-card__body">
-                    <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
-                      Blueprints for Tomorrow — by Winter
-                    </p>
-                    <p>
-                      An illustrated, scored edition with character portraits, ambient weather, and scene-by-scene dialogue. Tap or press Space to read.
-                    </p>
-                    <div className="ir-story-card__meta">
-                      <span className="ir-small-caps">{pluralize(chapters.length, 'chapter')}</span>
-                      <span className="ir-small-caps">
-                        {pluralize(bpStats.views, 'view')} · {pluralize(bpStats.likes, 'like')} · {pluralize(bpStats.comments, 'note')}
-                      </span>
+                {isAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => openBlueprintsChapter(chapterIdx, safeLineIdx)}
+                    className="ir-story-card"
+                  >
+                    <div className="ir-story-card__cover ir-story-card__cover--art">
+                      <img
+                        src={blueprintsCover}
+                        alt="Blueprints for Tomorrow book cover by Winter"
+                      />
                     </div>
-                  </div>
-                </button>
+                    <div className="ir-story-card__body">
+                      <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
+                        Blueprints for Tomorrow — by Winter (Admin Preview)
+                      </p>
+                      <p>
+                        An illustrated, scored edition with character portraits, ambient weather, and scene-by-scene dialogue. Tap or press Space to read.
+                      </p>
+                      <div className="ir-story-card__meta">
+                        <span className="ir-small-caps">{pluralize(chapters.length, 'chapter')}</span>
+                        <span className="ir-small-caps">
+                          {pluralize(bpStats.views, 'view')} · {pluralize(bpStats.likes, 'like')} · {pluralize(bpStats.comments, 'note')}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                )}
               </div>
             </div>
           </section>
