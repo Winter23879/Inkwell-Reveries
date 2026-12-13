@@ -1417,7 +1417,7 @@ export default function App() {
 
                 <button
                   type="button"
-                  onClick={() => openStoryCover(blueprintsWebStory)}
+                  onClick={() => openBlueprintsChapter(0, 0)}
                   className="ir-story-card"
                 >
                   <div className="ir-story-card__cover ir-story-card__cover--art">
@@ -1431,7 +1431,7 @@ export default function App() {
                       Blueprints for Tomorrow — by Winter
                     </p>
                     <p>
-                      Read the first 10 chapters as a web novel while the animated Visual Novel edition is being polished (back in 2 days).
+                      An animated Visual Novel — ten chapters live now, with more on the way.
                     </p>
                     <div className="ir-story-card__meta">
                       <span className="ir-small-caps">{pluralize(chapters.length, 'chapter')}</span>
