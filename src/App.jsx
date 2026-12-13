@@ -371,7 +371,9 @@ export default function App() {
   }, [route.screen, readerCmsStory, activeCmsChapterIdx]);
 
   const activeCmsChapterFull = targetCmsChapterMeta
-    ? loadedChapterMap[targetCmsChapterMeta.id] || null
+    ? readerCmsStory?.id === 'blueprints'
+      ? targetCmsChapterMeta
+      : loadedChapterMap[targetCmsChapterMeta.id] || null
     : null;
   const cmsChapterLoading = Boolean(targetCmsChapterMeta && !activeCmsChapterFull);
 
@@ -412,7 +414,12 @@ export default function App() {
 
   // Fetch active CMS chapter body on demand and cache in memory
   useEffect(() => {
-    if (route.screen !== 'story-chapter' || !readerCmsStory || !targetCmsChapterMeta) {
+    if (
+      route.screen !== 'story-chapter' ||
+      !readerCmsStory ||
+      readerCmsStory.id === 'blueprints' ||
+      !targetCmsChapterMeta
+    ) {
       return undefined;
     }
     if (loadedChapterMap[targetCmsChapterMeta.id]) {
