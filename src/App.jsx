@@ -279,8 +279,42 @@ export default function App() {
     route.screen === 'story-cover' || route.screen === 'story-chapter' ? 'cms' : 'blueprints';
   const started = route.screen === 'blueprints';
 
+  const blueprintsWebStory = useMemo(
+    () => ({
+      id: 'blueprints',
+      slug: 'blueprints-for-tomorrow',
+      title: 'Blueprints for Tomorrow',
+      author: 'Winter',
+      kind: 'novel',
+      status: 'Ongoing',
+      language: 'English · Hinglish Dialogue',
+      tags: ['Drama', 'Slice of Life', 'Emotional'],
+      synopsis:
+        'A monsoon morning, a highway call, and a twenty-two-year-old architecture student holding a household together one shift at a time.',
+      coverUrl: blueprintsCover,
+      chapters: chapters.map((ch) => ({
+        id: ch.id,
+        storyId: 'blueprints',
+        number: ch.number,
+        chapterNumber: Number(ch.number),
+        title: `${ch.title} — ${ch.subtitle}`,
+        publishedAt: ch.publishedAt || '',
+        authorNote: '',
+        status: 'published',
+        paragraphs: (ch.lines || []).map((ln, idx) => ({
+          ...(idx === 0 ? { type: 'opening' } : {}),
+          text: ln.text,
+        })),
+      })),
+    }),
+    [chapters]
+  );
+
   const activeCmsStory = useMemo(() => {
     if (cmsStories.length === 0) return null;
+    if (route.storySlug === 'blueprints-for-tomorrow' || route.storySlug === 'blueprints') {
+      return blueprintsWebStory;
+    }
     if (route.storySlug) {
       const bySlug = cmsStories.find(
         (s) => s.slug === route.storySlug || s.id === route.storySlug
@@ -288,7 +322,7 @@ export default function App() {
       if (bySlug) return bySlug;
     }
     return cmsStories.find((s) => s.id === 'xyz') || cmsStories[0];
-  }, [cmsStories, route.storySlug]);
+  }, [cmsStories, route.storySlug, blueprintsWebStory]);
 
   const adminMatchStory = useMemo(() => {
     if (!isAdmin || adminCmsStories.length === 0) return null;
@@ -1329,7 +1363,7 @@ export default function App() {
                   {totalWorksCount === 2 ? 'Two stories' : `${totalWorksCount} works in the press`}
                 </h2>
                 <p className="mt-2.5" style={{ color: 'var(--ink-soft)' }}>
-                  Cold Filter Coffee is {featuredChapters.length || 30} chapters in, published a chapter at a time.
+                  Cold Filter Coffee is {featuredChapters.length || 30} chapters in; Blueprints for Tomorrow has its first {chapters.length} chapters up as a web novel while the Visual Novel returns in 2 days.
                 </p>
               </div>
 
@@ -1374,34 +1408,32 @@ export default function App() {
                   );
                 })}
 
-                {isAdmin && (
-                  <button
-                    type="button"
-                    onClick={() => openBlueprintsChapter(chapterIdx, safeLineIdx)}
-                    className="ir-story-card"
-                  >
-                    <div className="ir-story-card__cover ir-story-card__cover--art">
-                      <img
-                        src={blueprintsCover}
-                        alt="Blueprints for Tomorrow book cover by Winter"
-                      />
+                <button
+                  type="button"
+                  onClick={() => openStoryCover(blueprintsWebStory)}
+                  className="ir-story-card"
+                >
+                  <div className="ir-story-card__cover ir-story-card__cover--art">
+                    <img
+                      src={blueprintsCover}
+                      alt="Blueprints for Tomorrow book cover by Winter"
+                    />
+                  </div>
+                  <div className="ir-story-card__body">
+                    <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
+                      Blueprints for Tomorrow — by Winter
+                    </p>
+                    <p>
+                      Read the first 10 chapters as a web novel while the animated Visual Novel edition is being polished (back in 2 days).
+                    </p>
+                    <div className="ir-story-card__meta">
+                      <span className="ir-small-caps">{pluralize(chapters.length, 'chapter')}</span>
+                      <span className="ir-small-caps">
+                        {pluralize(bpStats.views, 'view')} · {pluralize(bpStats.likes, 'like')} · {pluralize(bpStats.comments, 'note')}
+                      </span>
                     </div>
-                    <div className="ir-story-card__body">
-                      <p style={{ marginBottom: '0.35rem', fontStyle: 'italic', color: 'var(--ink-muted)' }}>
-                        Blueprints for Tomorrow — by Winter (Admin Preview)
-                      </p>
-                      <p>
-                        An illustrated, scored edition with character portraits, ambient weather, and scene-by-scene dialogue. Tap or press Space to read.
-                      </p>
-                      <div className="ir-story-card__meta">
-                        <span className="ir-small-caps">{pluralize(chapters.length, 'chapter')}</span>
-                        <span className="ir-small-caps">
-                          {pluralize(bpStats.views, 'view')} · {pluralize(bpStats.likes, 'like')} · {pluralize(bpStats.comments, 'note')}
-                        </span>
-                      </div>
-                    </div>
-                  </button>
-                )}
+                  </div>
+                </button>
               </div>
             </div>
           </section>

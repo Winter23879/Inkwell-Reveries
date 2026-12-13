@@ -589,6 +589,17 @@ export function PlainNovelReader({
                       </p>
                     </aside>
                   )}
+
+                  {story.id === 'blueprints' && (
+                    <aside className="ir-author-note" style={{ marginTop: '1.5rem' }}>
+                      <span className="ir-small-caps" style={{ color: 'var(--gold)' }}>
+                        Visual Novel Notice
+                      </span>
+                      <p style={{ margin: '0.45rem 0 0', color: 'var(--ink-soft)', fontSize: '0.98rem' }}>
+                        The animated Visual Novel edition will be back in 2 days while the new character artwork is being polished. In the meantime, enjoy the first 10 chapters here as a web novel!
+                      </p>
+                    </aside>
+                  )}
                 </div>
               </div>
             </div>
