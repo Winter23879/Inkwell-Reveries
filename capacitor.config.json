@@ -3,6 +3,10 @@
   "appName": "Inkwell Reveries",
   "webDir": "dist",
   "backgroundColor": "#f5efe3",
+  "server": {
+    "url": "https://inkwellreveries.vercel.app",
+    "cleartext": false
+  },
   "android": {
     "backgroundColor": "#f5efe3"
   },
