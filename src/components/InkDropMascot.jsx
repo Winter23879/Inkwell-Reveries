@@ -1,11 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export function InkDropMascot({ hideEyes = false, size = 56 }) {
+export function InkDropMascot({ hideEyes = false, size = 64 }) {
   const svgRef = useRef(null);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [offset, setOffset] = useState({ x: 0, y: 0, tilt: 0 });
 
   useEffect(() => {
-    if (hideEyes) return undefined;
+    if (hideEyes) {
+      setOffset({ x: 0, y: 0, tilt: 0 });
+      return undefined;
+    }
     const onMove = (e) => {
       const el = svgRef.current;
       if (!el) return;
@@ -15,10 +18,12 @@ export function InkDropMascot({ hideEyes = false, size = 56 }) {
       const dx = e.clientX - cx;
       const dy = e.clientY - cy;
       const angle = Math.atan2(dy, dx);
-      const dist = Math.min(3.2, Math.hypot(dx, dy) / 45);
+      const dist = Math.min(3.6, Math.hypot(dx, dy) / 42);
+      const tilt = Math.max(-9, Math.min(9, dx / 28));
       setOffset({
         x: Math.cos(angle) * dist,
         y: Math.sin(angle) * dist,
+        tilt,
       });
     };
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -32,7 +37,10 @@ export function InkDropMascot({ hideEyes = false, size = 56 }) {
       height={size}
       viewBox="0 0 80 88"
       aria-hidden="true"
-      className="shrink-0 select-none"
+      className="shrink-0 select-none transition-transform duration-150 ease-out"
+      style={{
+        transform: `translate(${offset.x * 0.7}px, ${offset.y * 0.45}px) rotate(${offset.tilt}deg)`,
+      }}
     >
       <defs>
         <radialGradient id="inkdrop-body" cx="35%" cy="28%" r="70%">

@@ -255,7 +255,7 @@ export function AuthModal({ open, onClose, notice = '', initialTab = 'login' }) 
         >
           <div className="flex items-start justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <InkDropMascot hideEyes={passwordFocused} size={46} />
+              <InkDropMascot hideEyes={passwordFocused} size={64} />
               <div>
                 <p className="ir-eyebrow" style={{ marginBottom: '0.55rem' }}>
                   Reader Pass
