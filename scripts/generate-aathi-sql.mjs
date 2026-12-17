@@ -19,12 +19,17 @@ for (const file of files) {
   for (let i = 1; i < parts.length; i += 2) {
     const heading = parts[i].trim();
     const body = (parts[i + 1] || '').trim();
-    const paragraphs = body
+    const rawParagraphs = body
       .split(/\r?\n\r?\n+/)
       .map((p) => p.replace(/\r?\n/g, ' ').trim())
       .filter((p) => p && p !== '---' && !p.startsWith('# '));
 
-    const words = paragraphs.join(' ').split(/\s+/).filter(Boolean).length;
+    const paragraphs = rawParagraphs.map((text, idx) => ({
+      type: idx === 0 ? 'opening' : 'body',
+      text,
+    }));
+
+    const words = rawParagraphs.join(' ').split(/\s+/).filter(Boolean).length;
     const readMins = Math.max(1, Math.round(words / 220));
     const isPublished = chNum <= 4;
 

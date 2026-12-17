@@ -34,7 +34,8 @@ function renderWithHindiItalics(text) {
   });
 }
 
-function renderParagraphInner(p, preserveVerseBreaks = false) {
+function renderParagraphInner(rawP, preserveVerseBreaks = false) {
+  const p = typeof rawP === 'string' ? { type: 'body', text: rawP } : rawP;
   if (p.type === 'lyric') {
     return (
       <p className="ir-prose__lyric" style={{ marginBottom: 0, whiteSpace: 'pre-line' }}>
@@ -112,7 +113,7 @@ export function ChapterProseBody({
         const isBm =
           activeBookmark?.chapter_id === chapterId && activeBookmark?.paragraph_idx === idx;
         const isSelected = selectedLineIdx === idx;
-        const fullParaText = `${p.text || ''} ${p.thoughtTail || ''}`.trim();
+        const fullParaText = typeof p === 'string' ? p.trim() : `${p.text || ''} ${p.thoughtTail || ''}`.trim();
 
         const lineCls = [
           'ir-prose-line ir-prose-line--interactive',
