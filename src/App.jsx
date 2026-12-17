@@ -1370,7 +1370,7 @@ export default function App() {
                   {totalWorksCount === 2 ? 'Two stories' : `${totalWorksCount} works in the press`}
                 </h2>
                 <p className="mt-2.5" style={{ color: 'var(--ink-soft)' }}>
-                  Cold Filter Coffee is {featuredChapters.length || 30} chapters in; Blueprints for Tomorrow has its first {chapters.length} chapters up as a web novel while the Visual Novel returns in 2 days.
+                  Cold Filter Coffee is {featuredChapters.length || 30} chapters in; Blueprints for Tomorrow has {chapters.length} chapters in the Visual Novel; Aathi is 4 chapters in.
                 </p>
               </div>
 
