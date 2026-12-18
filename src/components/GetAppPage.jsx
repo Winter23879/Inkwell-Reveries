@@ -248,6 +248,18 @@ export function GetAppPage({
     onInstallPromptUsed();
     if (choice.outcome === 'accepted') setInstallGuide(null);
   };
+  const downloadNow = () => {
+    if (installed) return;
+    if (installPrompt) {
+      installOnAndroid();
+    } else if (/iPad|iPhone|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+      setInstallGuide('ios');
+    } else if (/Android/i.test(navigator.userAgent)) {
+      setInstallGuide('android');
+    } else {
+      setInstallGuide('choose');
+    }
+  };
   useLayoutEffect(() => {
     const page = pageRef.current;
     if (!page || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -307,6 +319,7 @@ export function GetAppPage({
           <button type="button" className="ir-brand" onClick={onBackToLibrary} aria-label="Inkwell Reveries, home"><BrandMark /><span className="ir-brand__name">Inkwell <em>Reveries</em></span></button>
           <nav className="ir-nav" aria-label="Primary"><a href="#/" onClick={onBackToLibrary}>Library</a><a href="#/app" aria-current="page">Get the App</a></nav>
           <div className="ir-header-tools">
+            <button type="button" className="app-header-download" onClick={downloadNow} disabled={installed}><Download size={14} /> {installed ? 'Installed' : 'Download now'}</button>
             <button type="button" className="ir-icon-btn" onClick={onToggleTheme} aria-pressed={themeKey === 'night'} aria-label={themeKey === 'night' ? 'Switch to Paper mode' : 'Switch to Night mode'}>{themeKey === 'night' ? <Sun size={16} /> : <Moon size={16} />}<span className="hidden sm:inline">{themeKey === 'night' ? 'Paper' : 'Night'}</span></button>
             {isAdmin && <button type="button" className="ir-icon-btn ir-icon-btn--bordered app-admin-link" onClick={onOpenAdmin}>Admin</button>}
             <button type="button" className="ir-icon-btn ir-icon-btn--bordered" onClick={user ? onOpenAccount : onOpenAuth}><span className="max-w-[90px] truncate">{user ? penName : 'Reader Pass'}</span></button>
@@ -326,7 +339,7 @@ export function GetAppPage({
                   <span className="app-hero__installed">✓ &nbsp; Inkwell is installed on this device</span>
                 ) : (
                   <>
-                    <button className="app-install-btn app-install-btn--primary" type="button" onClick={installOnAndroid}><Download size={17} /> <span><small>FOR ANDROID</small>Install the app</span></button>
+                    <button className="app-install-btn app-install-btn--primary" type="button" onClick={installOnAndroid}><Download size={17} /> <span><small>FOR ANDROID</small>Download now</span></button>
                     <button className="app-install-btn app-install-btn--secondary" type="button" onClick={() => setInstallGuide('ios')}><Smartphone size={18} /> <span><small>FOR IPHONE</small>Add to Home Screen</span></button>
                   </>
                 )}
@@ -368,7 +381,7 @@ export function GetAppPage({
           </article>
         </section>
 
-        <section className="app-endnote"><div className="ir-wrap"><BookOpen size={26} strokeWidth={1.3} /><span className="ir-eyebrow">The next chapter</span><h2 className="ir-heading">A place to return to, <em>wherever you are.</em></h2><p>The app edition is being prepared. Until then, the stories are here whenever you are.</p><a className="ir-btn ir-btn--solid" href="#/" onClick={onBackToLibrary}>Begin reading <ArrowRight size={16} /></a></div></section>
+        <section className="app-endnote"><div className="ir-wrap"><BookOpen size={26} strokeWidth={1.3} /><span className="ir-eyebrow">Take the stories with you</span><h2 className="ir-heading">A place to return to, <em>wherever you are.</em></h2><p>Install Inkwell on your phone from the browser, free on Android and iPhone. No app-store account needed.</p><div className="app-endnote__actions"><button className="ir-btn ir-btn--solid" type="button" onClick={downloadNow} disabled={installed}><Download size={16} /> {installed ? 'Already installed' : 'Download now'}</button><a className="app-endnote__link" href="#/" onClick={onBackToLibrary}>Keep reading online <ArrowRight size={15} /></a></div><span className="app-endnote__note">A browser-installed app, not an App Store or Google Play listing.</span></div></section>
       </main>
       <footer className="app-footer ir-wrap"><button type="button" className="ir-brand" onClick={onBackToLibrary}><BrandMark /><span className="ir-brand__name">Inkwell <em>Reveries</em></span></button><span>Written after hours in Chennai · © 2026 Winter</span><a href="#/" onClick={onBackToLibrary}>Back to the library ↑</a></footer>
       {installGuide && (
@@ -376,15 +389,16 @@ export function GetAppPage({
           <div className="app-install-dialog" role="dialog" aria-modal="true" aria-labelledby="app-install-title" onClick={(event) => event.stopPropagation()}>
             <button className="app-install-dialog__close" type="button" aria-label="Close installation instructions" autoFocus onClick={() => setInstallGuide(null)}><X size={19} /></button>
             <span className="ir-eyebrow">Inkwell, wherever you go</span>
-            <h2 id="app-install-title" className="ir-heading">{installGuide === 'ios' ? 'Add it to your iPhone.' : 'Install it on Android.'}</h2>
-            <p>{installGuide === 'ios' ? 'Open this page in Safari, then:' : 'Open this page in Chrome or another supported browser, then:'}</p>
-            <ol>
-              {installGuide === 'ios' ? (
+            <h2 id="app-install-title" className="ir-heading">{installGuide === 'choose' ? 'Read wherever you go.' : installGuide === 'ios' ? 'Add it to your iPhone.' : 'Install it on Android.'}</h2>
+            {installGuide === 'choose' ? (
+              <><p>Open this page on your phone to add Inkwell to your home screen. Which phone do you use?</p><div className="app-install-dialog__choices"><button type="button" onClick={() => setInstallGuide('android')}>Android <ArrowRight size={15} /></button><button type="button" onClick={() => setInstallGuide('ios')}>iPhone <ArrowRight size={15} /></button></div></>
+            ) : (
+              <><p>{installGuide === 'ios' ? 'Open this page in Safari, then:' : 'Open this page in Chrome or another supported browser, then:'}</p><ol>{installGuide === 'ios' ? (
                 <><li>Tap the <strong>Share</strong> button in the browser toolbar.</li><li>Scroll down and choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong>. Inkwell appears with your apps.</li></>
               ) : (
                 <><li>Open the browser menu <strong>⋮</strong>.</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Confirm to add Inkwell to your phone.</li></>
-              )}
-            </ol>
+              )}</ol></>
+            )}
             <p className="app-install-dialog__foot">This installs the website as an app. It is not a listing in the Apple App Store or Google Play.</p>
           </div>
         </div>

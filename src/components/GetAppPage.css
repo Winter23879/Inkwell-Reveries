@@ -1,6 +1,8 @@
 .ir-get-app-link { color: var(--gold); border-color: var(--gold); text-decoration: none; white-space: nowrap; }
 .ir-get-app-link:hover { border-color: var(--ink); }
 .app-admin-link { color: var(--gold); border-color: var(--gold); }
+.app-header-download { display: inline-flex; align-items: center; gap: .45rem; border: 1px solid #a7804b; background: #a7804b; color: #fffaf0; padding: .65rem .9rem; font: 700 .61rem var(--sans); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s; }
+.app-header-download:hover { background: #f4efe6; color: #29241d; }
 .app-page { overflow-x: clip; }
 .app-page .ir-heading em { font-weight: 400; color: #bb945a; }
 .app-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 9; }
@@ -105,7 +107,7 @@
 .app-transition__reveal::after { content: ""; position: absolute; width: min(70vw, 840px); height: min(70vw, 840px); border: 1px solid #b6a58855; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 95px #b6a58812, 0 0 0 190px #b6a5880b; }
 .app-transition__content { position: relative; z-index: 1; width: 100%; text-align: center; color: #29241d; }
 .app-transition__content .ir-eyebrow { color: #9f7842; }
-.app-transition__content p { margin: 1.5rem 0; font-size: clamp(3.7rem, 9vw, 9rem); line-height: .85; letter-spacing: -.035em; }
+.app-page .app-transition__content .ir-heading { margin: 1.5rem 0; color: #29241d; font-size: clamp(3.7rem, 9vw, 9rem); line-height: .85; letter-spacing: -.035em; }
 .app-transition__hint { display: inline-flex; align-items: center; gap: .7rem; color: #685b49; font: 700 .62rem var(--sans); letter-spacing: .17em; text-transform: uppercase; }
 
 /* Scroll-linked product walkthrough. */
@@ -165,6 +167,10 @@
 .app-endnote p { font: 1.3rem/1.4 var(--serif); max-width: 31rem; color: #c5bdaf; margin: 1.4rem auto 2rem; }
 .app-endnote .ir-btn { --btn-bg: #f4efe6; --btn-fg: #171917; --btn-bd: #f4efe6; }
 .app-endnote .ir-btn:hover { --btn-bg: transparent; --btn-fg: #f4efe6; }
+.app-endnote__actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1rem 1.5rem; }
+.app-endnote__link { display: inline-flex; align-items: center; gap: .5rem; color: #e8d9c1; text-decoration: none; border-bottom: 1px solid #a7804b; padding-block: .5rem; font: 700 .66rem var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.app-endnote__link:hover { color: white; }
+.app-endnote__note { display: block; margin-top: 1.5rem; color: #aaa396; font: .72rem/1.4 var(--sans); }
 .app-footer { min-height: 7rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .app-footer > span, .app-footer > a { color: var(--ink-muted); font: 500 .65rem var(--sans); text-decoration: none; }
 .app-footer > a:hover { color: var(--gold); }
@@ -177,6 +183,9 @@
 .app-install-dialog li { padding: .5rem 0; font: 1.08rem/1.3 var(--serif); }
 .app-install-dialog li::marker { color: #a57d47; }
 .app-install-dialog__foot { border-top: 1px solid #d4c7b4; padding-top: 1rem; font-size: .94rem !important; }
+.app-install-dialog__choices { display: flex; gap: .7rem; flex-wrap: wrap; margin: 1.5rem 0; }
+.app-install-dialog__choices button { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: .9rem 1rem; min-width: 125px; border: 1px solid #bba686; background: transparent; color: #28231d; cursor: pointer; font: 700 .76rem var(--sans); }
+.app-install-dialog__choices button:hover { background: #e8dfcf; }
 
 @media (max-width: 950px) {
   .app-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(300px, .85fr); gap: 2rem; }
@@ -184,6 +193,7 @@
   .app-feature { gap: 3rem; }
 }
 @media (max-width: 740px) {
+  .app-header-download { display: none; }
   .app-page .ir-nav { display: none; }
   .app-hero__grid, .app-feature, .app-feature--shelf { grid-template-columns: 1fr; }
   .app-hero__copy h1 { font-size: clamp(3.8rem, 12vw, 5.6rem); }
