@@ -1475,7 +1475,7 @@ export default function App() {
                   {totalWorksCount === 2 ? 'Two stories' : `${totalWorksCount} works in the press`}
                 </h2>
                 <p className="mt-2.5" style={{ color: 'var(--ink-soft)' }}>
-                  Cold Filter Coffee is {featuredChapters.length || 30} chapters in; Blueprints for Tomorrow has {chapters.length} chapters in the Visual Novel; Aathi is 4 chapters in.
+                  Cold Filter Coffee is {cmsStories.find((s) => s.id === 'xyz')?.chapters?.length || 33} chapters in; Blueprints for Tomorrow has {chapters.length} chapters in the Visual Novel; Aathi is {cmsStories.find((s) => s.id === 'aathi')?.chapters?.length || 5} chapters in.
                 </p>
               </div>
 

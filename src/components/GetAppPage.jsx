@@ -28,12 +28,12 @@ function LibraryView() {
       <div className="demo-ui__eyebrow">THE COLLECTION</div>
       <h3>Stories for<br /><em>the in-between.</em></h3>
       <p>Find a world to stay in awhile.</p>
-      <div className="demo-library__section">NOW ON THE SHELF <span>02 STORIES ↗</span></div>
+      <div className="demo-library__section">NOW ON THE SHELF <span>03 STORIES ↗</span></div>
       <div className="demo-library__shelf">
-        <div className="demo-library__book"><StoryCover story="coffee" /><strong>Cold Filter Coffee</strong><span>Serial fiction · 30 chapters</span></div>
-        <div className="demo-library__book"><StoryCover story="blueprints" /><strong>Blueprints for Tomorrow</strong><span>Visual novel · 18 chapters</span></div>
+        <div className="demo-library__book"><StoryCover story="coffee" /><strong>Cold Filter Coffee</strong><span>Serial fiction · 33 chapters</span></div>
+        <div className="demo-library__book"><StoryCover story="aathi" /><strong>Aathi</strong><span>Folk horror · 5 chapters</span></div>
       </div>
-      <div className="demo-library__next"><span className="demo-library__next-mark">A</span><span><small>ALSO IN THE LIBRARY</small><strong>Aathi</strong></span><ArrowRight size={13} /></div>
+      <div className="demo-library__next"><span className="demo-library__next-mark">B</span><span><small>VISUAL NOVEL · 18 CHAPTERS</small><strong>Blueprints for Tomorrow</strong></span><ArrowRight size={13} /></div>
     </div>
   );
 }
