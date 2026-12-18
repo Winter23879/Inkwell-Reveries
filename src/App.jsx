@@ -1320,6 +1320,9 @@ export default function App() {
           themeKey={themeKey}
           onOpenStory={openStoryCover}
           onOpenBlueprints={() => openBlueprintsChapter(0, 0)}
+          onReadChapter={(story, index) => story.id === 'blueprints'
+            ? openBlueprintsChapter(index, 0)
+            : openStoryChapter(story, index)}
           onContinue={() => navigateHash(savedFeaturedProgress.hash)}
           onToggleTheme={toggleTheme}
           onOpenAccount={() => setAccountModalOpen(true)}
