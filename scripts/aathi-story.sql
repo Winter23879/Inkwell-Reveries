@@ -4,12 +4,12 @@ VALUES (
   'aathi',
   'Aathi',
   'Winter',
-  'prose',
+  'novel',
   'Ongoing',
   'English',
   ARRAY['Horror', 'Folk Horror', 'Ongoing'],
   'A Chennai forensic pathologist returns to her Cauvery-delta village for her grandmother''s funeral with her eight-year-old daughter, and discovers that the women of her family have been feeding a drowned midwife-goddess their own daughters for three hundred years. She has seven days to break the pact before her daughter is put down the well.',
-  '/assets/aathi-cover.png',
+  '/assets/aathi-cover.jpg',
   true,
   2
 )

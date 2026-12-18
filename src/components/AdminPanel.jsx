@@ -3,7 +3,9 @@ import {
   ArrowUpRight,
   Ban,
   BarChart3,
+  Calendar,
   Check,
+  Clock,
   Copy,
   Download,
   Eye,
@@ -47,6 +49,89 @@ function formatShortDate(iso) {
   }
 }
 
+const STORY_AUTO_PUBLISH_SCHEDULE = {
+  xyz: { cadence: 'Mon & Thu · 4:00 PM IST', timeLabel: '4:00 PM IST' },
+  aathi: { cadence: 'Fridays · 9:00 AM IST', timeLabel: '9:00 AM IST' },
+};
+
+const MONTH_INDEX = {
+  jan: 0,
+  feb: 1,
+  mar: 2,
+  apr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  aug: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dec: 11,
+};
+
+function getIstTodayTimestamp() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).formatToParts(new Date());
+    const map = Object.fromEntries(parts.map((p) => [p.type, Number(p.value)]));
+    return Date.UTC(map.year, map.month - 1, map.day);
+  } catch {
+    const now = new Date();
+    return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+}
+
+/**
+ * Parses a chapter's scheduled display date (e.g. "25 Dec 2026") against IST calendar today
+ * so Drafts & Schedule shows exact weekday, auto-publish time, and relative countdown.
+ */
+function describeScheduledPublish(dateStr, storyId) {
+  const scheduleMeta = STORY_AUTO_PUBLISH_SCHEDULE[storyId];
+  const raw = (dateStr || '').trim();
+  const match = raw.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+  if (!match) {
+    return {
+      timestamp: Number.MAX_SAFE_INTEGER,
+      formatted: raw ? `${raw}${scheduleMeta ? ` · ${scheduleMeta.timeLabel}` : ''}` : 'Not scheduled',
+      relative: raw ? 'Scheduled' : 'Manual publish',
+    };
+  }
+  const day = Number(match[1]);
+  const monthIdx = MONTH_INDEX[match[2].toLowerCase()];
+  const year = Number(match[3]);
+  if (monthIdx === undefined) {
+    return {
+      timestamp: Number.MAX_SAFE_INTEGER,
+      formatted: raw,
+      relative: 'Scheduled',
+    };
+  }
+  const ts = Date.UTC(year, monthIdx, day);
+  const weekday = new Date(ts).toLocaleDateString('en-US', {
+    weekday: 'short',
+    timeZone: 'UTC',
+  });
+  const diffDays = Math.round((ts - getIstTodayTimestamp()) / 86400000);
+  let relative = '';
+  if (diffDays < 0) relative = 'Due now';
+  else if (diffDays === 0) relative = 'Today';
+  else if (diffDays === 1) relative = 'Tomorrow';
+  else if (diffDays < 14) relative = `In ${diffDays} days`;
+  else {
+    const weeks = Math.round(diffDays / 7);
+    relative = `In ${weeks} wk${weeks === 1 ? '' : 's'}`;
+  }
+  return {
+    timestamp: ts,
+    formatted: `${weekday}, ${raw}${scheduleMeta ? ` · ${scheduleMeta.timeLabel}` : ''}`,
+    relative,
+  };
+}
+
 export function AdminPanel({
   user,
   stories = [],
@@ -63,12 +148,13 @@ export function AdminPanel({
   const isAdmin = isAdminUser(user);
   const catalogStories = adminStories.length > 0 ? adminStories : stories;
   const [refreshNonce, setRefreshNonce] = useState(0);
-  const [tab, setTab] = useState(initialCmsTarget ? 'write' : 'comments'); // 'comments' | 'write' | 'chapters' | 'readers' | 'subscribers'
+  const [tab, setTab] = useState(initialCmsTarget ? 'write' : 'comments'); // 'comments' | 'write' | 'drafts' | 'chapters' | 'readers' | 'subscribers'
   const [editorTarget, setEditorTarget] = useState(initialCmsTarget);
-  const [storyFilter, setStoryFilter] = useState('all'); // 'all' | 'xyz' | 'blueprints'
+  const [storyFilter, setStoryFilter] = useState('all'); // 'all' | 'xyz' | 'aathi' | 'blueprints'
   const [flaggedOnly, setFlaggedOnly] = useState(false);
   const [draftsOnly, setDraftsOnly] = useState(false);
-  const [chapterSort, setChapterSort] = useState('views'); // 'views' | 'likes' | 'comments' | 'order'
+  const [draftGroupMode, setDraftGroupMode] = useState('novel'); // 'novel' | 'timeline'
+  const [chapterSort, setChapterSort] = useState('order'); // 'order' | 'views' | 'likes' | 'comments'
   const [search, setSearch] = useState('');
   const [copiedSubs, setCopiedSubs] = useState(false);
   const [actionBanner, setActionBanner] = useState('');
@@ -219,6 +305,78 @@ export function AdminPanel({
     [allChapterRows]
   );
 
+  const groupedChapterStories = useMemo(() => {
+    const groups = [];
+    const byStory = new Map();
+    for (const row of allChapterRows) {
+      if (!byStory.has(row.storyId)) {
+        const entry = { storyId: row.storyId, storyTitle: row.storyTitle, rows: [] };
+        byStory.set(row.storyId, entry);
+        groups.push(entry);
+      }
+      byStory.get(row.storyId).rows.push(row);
+    }
+    return groups;
+  }, [allChapterRows]);
+
+  const draftRows = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = [];
+    catalogStories.forEach((story, sIdx) => {
+      if (storyFilter !== 'all' && story.id !== storyFilter) return;
+      (story.chapters || []).forEach((ch, idx) => {
+        if (!ch.status || ch.status === 'published') return;
+        const schedule = describeScheduledPublish(ch.publishedAt, story.id);
+        const chapterNumber = Number(ch.chapterNumber || ch.number);
+        if (q) {
+          const hay = `${story.title} ${ch.title} ch ${chapterNumber} ${schedule.formatted}`.toLowerCase();
+          if (!hay.includes(q)) return;
+        }
+        list.push({
+          key: `${story.id}:${ch.id}`,
+          storyId: story.id,
+          storyTitle: story.title,
+          chapterId: ch.id,
+          chapterNumber,
+          orderIndex: sIdx * 1000 + idx,
+          title: ch.title,
+          publishedAt: ch.publishedAt || '',
+          status: ch.status,
+          schedule,
+          cadence: STORY_AUTO_PUBLISH_SCHEDULE[story.id]?.cadence || 'Manual schedule',
+        });
+      });
+    });
+    return list;
+  }, [catalogStories, storyFilter, search]);
+
+  const groupedDraftStories = useMemo(() => {
+    const groups = [];
+    const byStory = new Map();
+    for (const row of draftRows) {
+      if (!byStory.has(row.storyId)) {
+        const entry = {
+          storyId: row.storyId,
+          storyTitle: row.storyTitle,
+          cadence: row.cadence,
+          rows: [],
+        };
+        byStory.set(row.storyId, entry);
+        groups.push(entry);
+      }
+      byStory.get(row.storyId).rows.push(row);
+    }
+    return groups;
+  }, [draftRows]);
+
+  const chronologicalDrafts = useMemo(
+    () =>
+      [...draftRows].sort(
+        (a, b) => a.schedule.timestamp - b.schedule.timestamp || a.orderIndex - b.orderIndex
+      ),
+    [draftRows]
+  );
+
   const filteredReaders = useMemo(() => {
     const q = search.trim().toLowerCase();
     return state.profiles.filter((p) => {
@@ -339,6 +497,126 @@ export function AdminPanel({
       stats: bpSummary,
     },
   ];
+
+  const renderChapterCard = (row, { isNextUp = false, showScheduleBanner = false } = {}) => {
+    const isDraftRow = row.status && row.status !== 'published';
+    const schedule = isDraftRow
+      ? row.schedule || describeScheduledPublish(row.publishedAt, row.storyId)
+      : null;
+    const barPct = Math.round(((row.views || 0) / maxChapterViews) * 100);
+
+    return (
+      <div
+        key={row.key}
+        role="button"
+        tabIndex={0}
+        onClick={() => onOpenChapter(row.storyId, row.chapterId)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onOpenChapter(row.storyId, row.chapterId);
+          }
+        }}
+        className="w-full text-left cursor-pointer"
+        style={{
+          border: '1px solid var(--rule)',
+          borderLeft: isDraftRow
+            ? isNextUp
+              ? '3px solid var(--gold)'
+              : '3px solid var(--oxblood)'
+            : '1px solid var(--rule)',
+          background: 'var(--paper-raised)',
+          padding: '0.85rem 1.05rem',
+        }}
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="ir-small-caps" style={{ color: 'var(--gold)' }}>
+                {row.storyTitle} · Ch. {toRoman(row.chapterNumber)}
+              </span>
+              {isDraftRow && (
+                <span className="ir-small-caps" style={{ color: 'var(--oxblood)' }}>
+                  {isNextUp ? 'Next Auto-Publish' : 'Scheduled Draft'}
+                </span>
+              )}
+              {isDraftRow && schedule && (
+                <span
+                  className="ir-small-caps inline-flex items-center gap-1"
+                  style={{ color: isNextUp ? 'var(--gold)' : 'var(--ink-muted)' }}
+                >
+                  <Calendar className="w-3 h-3" />
+                  {schedule.formatted} · {schedule.relative}
+                </span>
+              )}
+            </div>
+            <p
+              style={{
+                margin: '0.15rem 0 0',
+                fontFamily: 'var(--display)',
+                fontSize: '1.22rem',
+                color: 'var(--ink)',
+              }}
+            >
+              {row.title}
+            </p>
+            {showScheduleBanner && row.cadence && (
+              <p className="ir-small-caps mt-1 flex items-center gap-1.5" style={{ color: 'var(--ink-muted)' }}>
+                <Clock className="w-3 h-3" />
+                <span>Queue cadence: {row.cadence}</span>
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4 ir-small-caps shrink-0">
+            {isDraftRow ? (
+              <>
+                <span className="inline-flex items-center gap-1" style={{ color: 'var(--oxblood)' }}>
+                  <Eye className="w-3.5 h-3.5" />
+                  Read Draft
+                </span>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setEditorTarget({
+                      storyId: row.storyId,
+                      chapterId: row.chapterId,
+                    });
+                    setTab('write');
+                  }}
+                  className="ir-section-link"
+                >
+                  Edit
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="inline-flex items-center gap-1.5">
+                  <BarChart3 className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
+                  {pluralize(row.views, 'view')}
+                </span>
+                <span>{pluralize(row.likes, 'like')}</span>
+                <span>{pluralize(row.comments, 'note')}</span>
+              </>
+            )}
+            <ArrowUpRight className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
+          </div>
+        </div>
+        {!isDraftRow && (
+          <div className="mt-2.5 h-1 w-full" style={{ background: 'var(--paper-sunk)' }}>
+            <div
+              style={{
+                width: `${barPct}%`,
+                height: '100%',
+                background: 'var(--gold)',
+              }}
+            />
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <div className="ir-page">
@@ -618,8 +896,12 @@ export function AdminPanel({
                           { id: 'comments', label: `All Comments (${state.comments.length})` },
                           { id: 'write', label: 'Write & Publish' },
                           {
+                            id: 'drafts',
+                            label: `Drafts & Schedule (${draftCount})`,
+                          },
+                          {
                             id: 'chapters',
-                            label: `Chapter Stats (${allChapterRows.length}${draftCount > 0 ? ` · ${draftCount} Drafts` : ''})`,
+                            label: `Chapter Stats (${allChapterRows.length})`,
                           },
                           { id: 'readers', label: `Readers & Blocks (${state.profiles.length})` },
                           { id: 'subscribers', label: `Subscribers (${state.subscribers.length})` },
@@ -647,12 +929,12 @@ export function AdminPanel({
                         ))}
                       </div>
 
-                      {(tab === 'comments' || tab === 'chapters') && (
+                      {(tab === 'comments' || tab === 'chapters' || tab === 'drafts') && (
                         <div className="flex flex-wrap items-center gap-2 pb-2 sm:pb-0">
                           {[
                             { id: 'all', label: 'All' },
-                            ...stories.map((s) => ({ id: s.id, label: s.title })),
-                            { id: 'blueprints', label: 'Blueprints' },
+                            ...catalogStories.map((s) => ({ id: s.id, label: s.title })),
+                            ...(tab !== 'drafts' ? [{ id: 'blueprints', label: 'Blueprints' }] : []),
                           ].map((f) => (
                             <button
                               key={f.id}
@@ -681,6 +963,8 @@ export function AdminPanel({
                           placeholder={
                             tab === 'comments'
                               ? 'Search comments by text, pen name, or chapter…'
+                              : tab === 'drafts'
+                              ? 'Search scheduled drafts by title or publish date…'
                               : tab === 'readers'
                               ? 'Search registered readers by pen name…'
                               : 'Search subscriber email addresses…'
@@ -692,10 +976,10 @@ export function AdminPanel({
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="ir-small-caps mr-1">Sort by:</span>
                           {[
+                            { id: 'order', label: 'By Novel & Order' },
                             { id: 'views', label: 'Views' },
                             { id: 'likes', label: 'Likes' },
                             { id: 'comments', label: 'Notes' },
-                            { id: 'order', label: 'Chapter Order' },
                           ].map((s) => (
                             <button
                               key={s.id}
@@ -728,6 +1012,28 @@ export function AdminPanel({
                               {draftsOnly ? 'All Chapters' : `Private Drafts (${draftCount})`}
                             </button>
                           )}
+                        </div>
+                      )}
+
+                      {tab === 'drafts' && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="ir-small-caps mr-1">View:</span>
+                          {[
+                            { id: 'novel', label: 'Grouped by Novel' },
+                            { id: 'timeline', label: 'Release Calendar (Soonest First)' },
+                          ].map((mode) => (
+                            <button
+                              key={mode.id}
+                              type="button"
+                              onClick={() => setDraftGroupMode(mode.id)}
+                              className={`ir-btn ir-btn--sm ${
+                                draftGroupMode === mode.id ? 'ir-btn--solid' : 'ir-btn--ghost'
+                              }`}
+                              style={{ padding: '0.32rem 0.65rem' }}
+                            >
+                              {mode.label}
+                            </button>
+                          ))}
                         </div>
                       )}
 
@@ -940,108 +1246,100 @@ export function AdminPanel({
                       </div>
                     )}
 
-                    {/* TAB 2: CHAPTER STATS */}
-                    {tab === 'chapters' && (
-                      <div className="mt-5 space-y-2.5">
-                        {allChapterRows.map((row) => {
-                          const barPct = Math.round((row.views / maxChapterViews) * 100);
-                          const isDraftRow = row.status && row.status !== 'published';
-                          return (
-                            <div
-                              key={row.key}
-                              role="button"
-                              tabIndex={0}
-                              onClick={() => onOpenChapter(row.storyId, row.chapterId)}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter' || e.key === ' ') {
-                                  e.preventDefault();
-                                  onOpenChapter(row.storyId, row.chapterId);
-                                }
-                              }}
-                              className="w-full text-left cursor-pointer"
-                              style={{
-                                border: '1px solid var(--rule)',
-                                borderLeft: isDraftRow ? '3px solid var(--oxblood)' : '1px solid var(--rule)',
-                                background: 'var(--paper-raised)',
-                                padding: '0.85rem 1.05rem',
-                              }}
-                            >
-                              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                                <div className="min-w-0">
-                                  <div className="flex flex-wrap items-center gap-2">
-                                    <span className="ir-small-caps" style={{ color: 'var(--gold)' }}>
-                                      {row.storyTitle} · Ch. {toRoman(row.chapterNumber)}
-                                    </span>
-                                    {isDraftRow && (
-                                      <span className="ir-small-caps" style={{ color: 'var(--oxblood)' }}>
-                                        Draft · Private{row.publishedAt ? ` (${row.publishedAt})` : ''}
-                                      </span>
-                                    )}
-                                  </div>
-                                  <p
+                    {/* TAB: DRAFTS & AUTO-PUBLISH SCHEDULE */}
+                    {tab === 'drafts' && (
+                      <div className="mt-5 space-y-6">
+                        {draftRows.length === 0 ? (
+                          <div className="ir-empty">
+                            <p className="ir-empty__title">No matching drafts</p>
+                            <p className="ir-empty__text">
+                              Every chapter matching this filter is already published live, or no draft matches your search.
+                            </p>
+                          </div>
+                        ) : draftGroupMode === 'novel' ? (
+                          groupedDraftStories.map((group) => (
+                            <section key={group.storyId} className="space-y-2.5">
+                              <div
+                                className="flex flex-wrap items-baseline justify-between gap-2 pb-2"
+                                style={{ borderBottom: '1px solid var(--rule)' }}
+                              >
+                                <div className="flex flex-wrap items-baseline gap-2.5">
+                                  <h3
                                     style={{
-                                      margin: '0.15rem 0 0',
+                                      margin: 0,
                                       fontFamily: 'var(--display)',
-                                      fontSize: '1.22rem',
+                                      fontSize: '1.35rem',
                                       color: 'var(--ink)',
                                     }}
                                   >
-                                    {row.title}
-                                  </p>
+                                    {group.storyTitle}
+                                  </h3>
+                                  <span className="ir-small-caps" style={{ color: 'var(--oxblood)' }}>
+                                    {pluralize(group.rows.length, 'draft')} queued
+                                  </span>
                                 </div>
-
-                                <div className="flex flex-wrap items-center gap-4 ir-small-caps shrink-0">
-                                  {isDraftRow ? (
-                                    <>
-                                      <span className="inline-flex items-center gap-1" style={{ color: 'var(--oxblood)' }}>
-                                        <Eye className="w-3.5 h-3.5" />
-                                        Read Draft
-                                      </span>
-                                      <button
-                                        type="button"
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setEditorTarget({
-                                            storyId: row.storyId,
-                                            chapterId: row.chapterId,
-                                          });
-                                          setTab('write');
-                                        }}
-                                        className="ir-section-link"
-                                      >
-                                        Edit
-                                      </button>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <span className="inline-flex items-center gap-1.5">
-                                        <BarChart3 className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
-                                        {pluralize(row.views, 'view')}
-                                      </span>
-                                      <span>{pluralize(row.likes, 'like')}</span>
-                                      <span>{pluralize(row.comments, 'note')}</span>
-                                    </>
-                                  )}
-                                  <ArrowUpRight className="w-3.5 h-3.5" style={{ color: 'var(--gold)' }} />
-                                </div>
-                              </div>
-                              {!isDraftRow && (
-                                <div
-                                  className="mt-2.5 h-1 w-full"
-                                  style={{ background: 'var(--paper-sunk)' }}
+                                <span
+                                  className="ir-small-caps inline-flex items-center gap-1.5"
+                                  style={{ color: 'var(--gold)' }}
                                 >
-                                  <div
-                                    style={{
-                                      width: `${barPct}%`,
-                                      height: '100%',
-                                      background: 'var(--gold)',
-                                    }}
-                                  />
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
+                                  <Clock className="w-3.5 h-3.5" />
+                                  Auto-publishes {group.cadence}
+                                </span>
+                              </div>
+                              <div className="space-y-2.5">
+                                {group.rows.map((row, idx) =>
+                                  renderChapterCard(row, { isNextUp: idx === 0 })
+                                )}
+                              </div>
+                            </section>
+                          ))
+                        ) : (
+                          <div className="space-y-2.5">
+                            {chronologicalDrafts.map((row, idx) =>
+                              renderChapterCard(row, {
+                                isNextUp: idx === 0,
+                                showScheduleBanner: true,
+                              })
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* TAB 2: CHAPTER STATS */}
+                    {tab === 'chapters' && (
+                      <div className="mt-5 space-y-6">
+                        {chapterSort === 'order' && storyFilter === 'all' ? (
+                          groupedChapterStories.map((group) => (
+                            <section key={group.storyId} className="space-y-2.5">
+                              <div
+                                className="flex flex-wrap items-baseline justify-between gap-2 pb-2"
+                                style={{ borderBottom: '1px solid var(--rule)' }}
+                              >
+                                <h3
+                                  style={{
+                                    margin: 0,
+                                    fontFamily: 'var(--display)',
+                                    fontSize: '1.35rem',
+                                    color: 'var(--ink)',
+                                  }}
+                                >
+                                  {group.storyTitle}
+                                </h3>
+                                <span className="ir-small-caps" style={{ color: 'var(--ink-muted)' }}>
+                                  {pluralize(group.rows.length, 'chapter')}
+                                </span>
+                              </div>
+                              <div className="space-y-2.5">
+                                {group.rows.map((row) => renderChapterCard(row))}
+                              </div>
+                            </section>
+                          ))
+                        ) : (
+                          <div className="space-y-2.5">
+                            {allChapterRows.map((row) => renderChapterCard(row))}
+                          </div>
+                        )}
                       </div>
                     )}
 

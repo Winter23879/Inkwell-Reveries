@@ -39,7 +39,7 @@ function renderParagraphInner(rawP, preserveVerseBreaks = false) {
   if (p.type === 'lyric') {
     return (
       <p className="ir-prose__lyric" style={{ marginBottom: 0, whiteSpace: 'pre-line' }}>
-        {p.text}
+        {renderInlineFormatting(p.text, 'lyr')}
       </p>
     );
   }
@@ -57,9 +57,9 @@ function renderParagraphInner(rawP, preserveVerseBreaks = false) {
     return (
       <p
         className="ir-prose__monologue"
-        style={{ marginBottom: 0, whiteSpace: preserveVerseBreaks ? 'pre-line' : undefined }}
+        style={{ marginBottom: 0, whiteSpace: 'pre-line' }}
       >
-        {p.text}
+        {renderInlineFormatting(p.text, 'mono')}
       </p>
     );
   }
