@@ -57,6 +57,8 @@ import { BrandMark } from './components/BrandMark';
 import { ChapterSelect } from './components/ChapterSelect';
 import { GetAppPage } from './components/GetAppPage';
 import { InstalledLibrary } from './components/InstalledLibrary';
+import { SalonPage } from './components/SalonPage';
+import { fetchSalonPreviewPosts } from './lib/salonApi';
 import coldFilterCover from './assets/cold-filter-coffee-cover.png';
 import blueprintsCover from './assets/blueprints-for-tomorrow-cover.jpg';
 
@@ -118,7 +120,12 @@ function parseHashRoute(hashStr, bpChapters) {
   const raw = (hashStr || '').replace(/^#\/?/, '').trim();
   if (!raw) return { screen: 'library' };
 
-  const parts = raw.split('/').filter(Boolean);
+  const [pathOnly, queryStr = ''] = raw.split('?');
+  const parts = pathOnly.split('/').filter(Boolean);
+  if (parts[0] === 'cahiers' || parts[0] === 'salon') {
+    const params = new URLSearchParams(queryStr);
+    return { screen: 'cahiers', postId: params.get('post') || '' };
+  }
   if (parts[0] === 'admin') {
     return { screen: 'admin' };
   }
@@ -291,6 +298,7 @@ export default function App() {
   const [xyzScrollRequest, setXyzScrollRequest] = useState(null);
   const [bpCopiedLink, setBpCopiedLink] = useState(false);
   const [statsSummary, setStatsSummary] = useState({});
+  const [salonPreviews, setSalonPreviews] = useState([]);
   const [guidelinesOpen, setGuidelinesOpen] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState('idle'); // 'idle' | 'submitting' | 'done' | 'error'
@@ -419,6 +427,9 @@ export default function App() {
   // Load published stories catalog from Supabase (with offline fallback)
   useEffect(() => {
     let cancelled = false;
+    fetchSalonPreviewPosts(3).then((list) => {
+      if (!cancelled) setSalonPreviews(list);
+    });
     fetchPublishedStoriesWithIndex().then((list) => {
       if (cancelled) return;
       setCmsStories(list);
@@ -544,6 +555,8 @@ export default function App() {
   useEffect(() => {
     if (route.screen === 'admin') {
       document.title = 'Admin Panel — Inkwell Reveries';
+    } else if (route.screen === 'cahiers') {
+      document.title = 'Les Cahiers — Inkwell Reveries';
     } else if (route.screen === 'app') {
       document.title = 'Get the App — Inkwell Reveries';
     } else if (route.screen === 'story-cover' && activeCmsStory) {
@@ -982,6 +995,17 @@ export default function App() {
     [navigateWithCurtain]
   );
 
+  const openCahiers = useCallback(
+    (event, postId = '') => {
+      if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1)) {
+        return;
+      }
+      if (event) event.preventDefault();
+      navigateWithCurtain(postId ? `#/cahiers?post=${postId}` : '#/cahiers');
+    },
+    [navigateWithCurtain]
+  );
+
   const pageCurtainNode =
     pageCurtain !== 'idle' ? (
       <div className={`ir-page-curtain ir-page-curtain--${pageCurtain}`} aria-hidden="true">
@@ -1085,6 +1109,51 @@ export default function App() {
           onJumpToPassage={handleJumpToPassage}
           onOpenAdminPanel={() => openAdminPanel(null)}
         />
+      </>
+    );
+  }
+
+  if (route.screen === 'cahiers') {
+    return (
+      <>
+        <SalonPage
+          themeKey={themeKey}
+          onToggleTheme={toggleTheme}
+          onBackToLibrary={(event) => {
+            if (event) event.preventDefault();
+            navigateWithCurtain('#/');
+          }}
+          onOpenGetApp={openGetApp}
+          user={user}
+          penName={penName}
+          isAdmin={isAdmin}
+          onOpenAdmin={() => openAdminPanel(null)}
+          onOpenAccount={() => setAccountModalOpen(true)}
+          onOpenAuth={(tab = 'login') => handleOpenAuth(tab)}
+          focusedPostId={route.postId || ''}
+          authModal={
+            <AuthModal
+              key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
+              open={authModalOpen}
+              onClose={() => setAuthModalOpen(false)}
+              notice={authNotice}
+              initialTab={authInitialTab}
+            />
+          }
+          accountModal={
+            <AccountModal
+              key={user?.id || 'guest'}
+              open={accountModalOpen}
+              onClose={() => setAccountModalOpen(false)}
+              user={user}
+              stories={cmsStories}
+              onSignOut={handleSignOut}
+              onJumpToPassage={handleJumpToPassage}
+              onOpenAdminPanel={() => openAdminPanel(null)}
+            />
+          }
+        />
+        {pageCurtainNode}
       </>
     );
   }
@@ -1374,6 +1443,9 @@ export default function App() {
                 Library
               </a>
               <a href="#featured">Latest</a>
+              <a href="#/cahiers" onClick={(e) => openCahiers(e)}>
+                Les Cahiers
+              </a>
               <a href="#writers">Writers</a>
               <button type="button" onClick={() => openAuthorModal(null)}>
                 About Winter
@@ -1669,6 +1741,114 @@ export default function App() {
             </div>
           </section>
 
+          {/* Les Cahiers — Community Poetry & Salon Showcase */}
+          <section className="ir-section" id="cahiers" style={{ borderTop: '1px solid var(--rule)' }}>
+            <div className="ir-wrap">
+              <div className="ir-section-head">
+                <div>
+                  <p className="ir-eyebrow">Les Cahiers · The Readers&apos; Salon</p>
+                  <h2>Poetry, short prose &amp; quiet frames.</h2>
+                </div>
+                <a
+                  href="#/cahiers"
+                  onClick={(e) => openCahiers(e)}
+                  className="ir-section-link"
+                >
+                  Open Les Cahiers →
+                </a>
+              </div>
+
+              <p className="max-w-2xl" style={{ color: 'var(--ink-soft)', lineHeight: 1.7 }}>
+                A shared notebook alongside the main stories. Readers can create an account, request writer approval from Winter, and publish poems, reflections, or artwork—attributed by pen name, with likes, notes, and shareable links.
+              </p>
+
+              {salonPreviews.length > 0 ? (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-7">
+                  {salonPreviews.map((post) => (
+                    <button
+                      key={post.id}
+                      type="button"
+                      onClick={(e) => openCahiers(e, post.id)}
+                      className="text-left flex flex-col justify-between cursor-pointer"
+                      style={{
+                        border: '1px solid var(--rule)',
+                        background: 'var(--paper-raised)',
+                        padding: '1.25rem',
+                      }}
+                    >
+                      <div>
+                        <span className="ir-eyebrow" style={{ marginBottom: '0.4rem' }}>
+                          {post.kind === 'image' ? 'Photograph & Art' : post.kind === 'prose' ? 'Short Prose' : 'Poem'}
+                        </span>
+                        <h3 className="ir-heading" style={{ fontSize: '1.3rem', margin: '0.15rem 0 0.65rem' }}>
+                          {post.title}
+                        </h3>
+                        {post.image_url && (
+                          <div className="mb-3 overflow-hidden" style={{ border: '1px solid var(--rule)', height: '9.5rem' }}>
+                            <img
+                              src={post.image_url}
+                              alt={post.title}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        )}
+                        {post.body && (
+                          <p
+                            style={{
+                              color: 'var(--ink-soft)',
+                              fontSize: '0.96rem',
+                              lineHeight: 1.6,
+                              display: '-webkit-box',
+                              WebkitLineClamp: 3,
+                              WebkitBoxOrient: 'vertical',
+                              overflow: 'hidden',
+                              whiteSpace: 'pre-line',
+                            }}
+                          >
+                            {post.body}
+                          </p>
+                        )}
+                      </div>
+                      <div
+                        className="mt-4 pt-3 flex items-center justify-between gap-2 ir-small-caps"
+                        style={{ borderTop: '1px solid var(--rule)', color: 'var(--ink-muted)' }}
+                      >
+                        <span style={{ fontStyle: 'italic', textTransform: 'none', letterSpacing: 0 }}>
+                          — {post.author_name}
+                        </span>
+                        <span>
+                          {pluralize(post.likes_count || 0, 'like')} · {pluralize(post.comments_count || 0, 'note')}
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div
+                  className="mt-6 flex flex-wrap items-center justify-between gap-4 p-6"
+                  style={{ border: '1px solid var(--rule)', background: 'var(--paper-raised)' }}
+                >
+                  <div>
+                    <p className="ir-heading" style={{ fontSize: '1.28rem', margin: 0 }}>
+                      The first pages of Les Cahiers are open for contributors.
+                    </p>
+                    <p className="mt-1" style={{ color: 'var(--ink-soft)', margin: '0.3rem 0 0' }}>
+                      Sign in, request writer access, and share poetry or visual pieces once approved.
+                    </p>
+                  </div>
+                  <a
+                    href="#/cahiers"
+                    onClick={(e) => openCahiers(e)}
+                    className="ir-btn ir-btn--solid"
+                  >
+                    <span>Visit Les Cahiers</span>
+                    <span className="ir-arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              )}
+            </div>
+          </section>
+
           {/* Quote Band */}
           <section className="ir-quote-band">
             <div className="ir-wrap">
@@ -1957,6 +2137,11 @@ export default function App() {
               <div className="ir-footer-col">
                 <h3>Elsewhere</h3>
                 <ul>
+                  <li>
+                    <a href="#/cahiers" onClick={(e) => openCahiers(e)}>
+                      Les Cahiers (Salon)
+                    </a>
+                  </li>
                   <li>
                     <a href="#/app" onClick={openGetApp}>
                       Get the App

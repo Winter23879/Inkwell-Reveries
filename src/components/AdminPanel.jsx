@@ -36,6 +36,7 @@ import {
   isCommentFlagged,
   unblockCommenter,
 } from '../lib/storyMetrics';
+import { fetchAllWriterRequests, reviewWriterRequest } from '../lib/salonApi';
 
 function formatShortDate(iso) {
   try {
@@ -155,6 +156,7 @@ export function AdminPanel({
   const [draftsOnly, setDraftsOnly] = useState(false);
   const [draftGroupMode, setDraftGroupMode] = useState('novel'); // 'novel' | 'timeline'
   const [chapterSort, setChapterSort] = useState('order'); // 'order' | 'views' | 'likes' | 'comments'
+  const [writerRequests, setWriterRequests] = useState([]);
   const [search, setSearch] = useState('');
   const [copiedSubs, setCopiedSubs] = useState(false);
   const [actionBanner, setActionBanner] = useState('');
@@ -175,10 +177,35 @@ export function AdminPanel({
       if (cancelled) return;
       setState({ loaded: true, ...res });
     });
+    fetchAllWriterRequests()
+      .then((reqs) => {
+        if (!cancelled) setWriterRequests(reqs);
+      })
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
   }, [isAdmin, refreshNonce]);
+
+  const pendingWritersCount = useMemo(
+    () => writerRequests.filter((r) => r.status === 'pending').length,
+    [writerRequests]
+  );
+
+  const handleReviewWriter = async (reqRow, nextStatus) => {
+    setActionBanner('');
+    try {
+      const updated = await reviewWriterRequest(reqRow.user_id, nextStatus);
+      setWriterRequests((list) =>
+        list.map((r) => (r.user_id === reqRow.user_id ? updated : r))
+      );
+      setActionBanner(
+        `${reqRow.pen_name} ${nextStatus === 'approved' ? 'approved for Les Cahiers' : 'declined'}.`
+      );
+    } catch (err) {
+      setActionBanner(err.message || 'Could not update writer status.');
+    }
+  };
 
   const blockedMap = useMemo(() => {
     const map = new Map();
@@ -903,6 +930,10 @@ export function AdminPanel({
                             id: 'chapters',
                             label: `Chapter Stats (${allChapterRows.length})`,
                           },
+                          {
+                            id: 'salon',
+                            label: `Salon Writers${pendingWritersCount > 0 ? ` (${pendingWritersCount} Pending)` : ` (${writerRequests.length})`}`,
+                          },
                           { id: 'readers', label: `Readers & Blocks (${state.profiles.length})` },
                           { id: 'subscribers', label: `Subscribers (${state.subscribers.length})` },
                         ].map((item) => (
@@ -1456,6 +1487,94 @@ export function AdminPanel({
                             })}
                           </div>
                         </div>
+                      </div>
+                    )}
+
+                    {/* TAB: SALON WRITER APPROVALS */}
+                    {tab === 'salon' && (
+                      <div className="mt-5 space-y-3">
+                        {writerRequests.length === 0 ? (
+                          <div className="ir-empty">
+                            <p className="ir-empty__title">No writer requests yet</p>
+                            <p className="ir-empty__text">
+                              When readers apply to post poetry, short prose, or images in Les Cahiers, they will appear here for your approval.
+                            </p>
+                          </div>
+                        ) : (
+                          writerRequests
+                            .filter((r) => {
+                              const q = search.trim().toLowerCase();
+                              if (!q) return true;
+                              return `${r.pen_name} ${r.bio} ${r.status}`.toLowerCase().includes(q);
+                            })
+                            .map((req) => (
+                              <div
+                                key={req.user_id}
+                                style={{
+                                  border: '1px solid var(--rule)',
+                                  borderLeft:
+                                    req.status === 'pending'
+                                      ? '3px solid var(--gold)'
+                                      : req.status === 'approved'
+                                      ? '3px solid var(--ink-muted)'
+                                      : '3px solid var(--oxblood)',
+                                  background: 'var(--paper-raised)',
+                                  padding: '0.9rem 1.05rem',
+                                }}
+                                className="flex flex-wrap items-center justify-between gap-3"
+                              >
+                                <div className="min-w-0">
+                                  <div className="flex flex-wrap items-center gap-2.5">
+                                    <span style={{ fontFamily: 'var(--display)', fontSize: '1.22rem', color: 'var(--ink)' }}>
+                                      {req.pen_name}
+                                    </span>
+                                    <span
+                                      className="ir-small-caps"
+                                      style={{
+                                        color:
+                                          req.status === 'pending'
+                                            ? 'var(--gold)'
+                                            : req.status === 'approved'
+                                            ? 'var(--ink-soft)'
+                                            : 'var(--oxblood)',
+                                      }}
+                                    >
+                                      {req.status}
+                                    </span>
+                                    <span className="ir-small-caps" style={{ color: 'var(--ink-muted)' }}>
+                                      Requested {formatShortDate(req.created_at)}
+                                    </span>
+                                  </div>
+                                  {req.bio && (
+                                    <p className="mt-1" style={{ margin: '0.25rem 0 0', color: 'var(--ink-soft)', fontSize: '0.95rem' }}>
+                                      {req.bio}
+                                    </p>
+                                  )}
+                                </div>
+                                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                  {req.status !== 'approved' && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleReviewWriter(req, 'approved')}
+                                      className="ir-btn ir-btn--solid ir-btn--sm"
+                                    >
+                                      Approve
+                                    </button>
+                                  )}
+                                  {req.status !== 'rejected' && (
+                                    <button
+                                      type="button"
+                                      onClick={() => handleReviewWriter(req, 'rejected')}
+                                      className="ir-btn ir-btn--ghost ir-btn--sm"
+                                      style={{ borderColor: 'var(--oxblood)', color: 'var(--oxblood)' }}
+                                    >
+                                      {req.status === 'approved' ? 'Revoke' : 'Decline'}
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            ))
+                        )}
                       </div>
                     )}
 
