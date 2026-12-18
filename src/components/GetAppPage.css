@@ -100,7 +100,13 @@
 .app-hero__light { position: absolute; width: 450px; height: 450px; border-radius: 50%; background: #ad96713b; filter: blur(115px); top: 18%; right: 2%; }
 .app-hero__device { position: relative; z-index: 1; transform: rotate(-5deg); animation: app-float 7s ease-in-out infinite; }
 @keyframes app-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
-.app-divider { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); padding: 1rem 0; color: var(--ink-muted); font: 600 .6rem var(--sans); letter-spacing: .15em; }
+.app-transition { position: relative; min-height: clamp(390px, 72svh, 740px); display: grid; place-items: center; overflow: hidden; isolation: isolate; background: #101719; }
+.app-transition__reveal { position: absolute; inset: 0; background: #e8dfcf; clip-path: circle(0% at 70% 45%); }
+.app-transition__reveal::after { content: ""; position: absolute; width: min(70vw, 840px); height: min(70vw, 840px); border: 1px solid #b6a58855; border-radius: 50%; left: 52%; top: 45%; transform: translate(-50%, -50%); box-shadow: 0 0 0 95px #b6a58812, 0 0 0 190px #b6a5880b; }
+.app-transition__content { position: relative; z-index: 1; width: 100%; text-align: center; color: #29241d; }
+.app-transition__content .ir-eyebrow { color: #9f7842; }
+.app-transition__content p { margin: 1.5rem 0; font-size: clamp(3.7rem, 9vw, 9rem); line-height: .85; letter-spacing: -.035em; }
+.app-transition__hint { display: inline-flex; align-items: center; gap: .7rem; color: #685b49; font: 700 .62rem var(--sans); letter-spacing: .17em; text-transform: uppercase; }
 
 /* Scroll-linked product walkthrough. */
 .app-walk { background: #e8dfcf; color: #29241d; }
@@ -217,6 +223,9 @@
   .app-feature__book { width: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .app-transition { min-height: 320px; background: #e8dfcf; }
+  .app-transition__reveal { clip-path: none; }
+  .app-transition__content { opacity: 1 !important; visibility: visible !important; transform: none !important; }
   .app-hero__device { animation: none; }
   .app-device__view { transition: none; }
   .app-walk__caption:not(:first-child) { display: none; }

@@ -258,6 +258,21 @@ export function GetAppPage({
         { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.09, ease: 'power3.out' }
       );
       gsap.fromTo('.app-hero__scene', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power3.out' });
+      const bridge = page.querySelector('.app-transition');
+      const bridgeReveal = bridge.querySelector('.app-transition__reveal');
+      const bridgeContent = bridge.querySelector('.app-transition__content');
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: bridge,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 0.7,
+          invalidateOnRefresh: true,
+        },
+      })
+        .fromTo(bridgeReveal, { clipPath: 'circle(0% at 70% 45%)' }, { clipPath: 'circle(160% at 70% 45%)', duration: 1, ease: 'none' }, 0)
+        .fromTo(bridgeContent, { y: 65, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.42 }, 0.27)
+        .to(bridgeContent, { y: -35, autoAlpha: 0, duration: 0.25 }, 0.76);
       gsap.fromTo('.app-features__intro > *', { y: 25, autoAlpha: 0 }, {
         y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.1, ease: 'power2.out',
         scrollTrigger: { trigger: '.app-features__intro', start: 'top 80%', toggleActions: 'play none none reverse' },
@@ -327,8 +342,15 @@ export function GetAppPage({
           </div>
         </section>
 
-        <div className="app-divider ir-wrap"><span>THE READING EXPERIENCE</span><span>SCROLL TO EXPLORE &nbsp; ↓</span></div>
-        <div id="app-experience"><ScrollExperience /></div>
+        <section className="app-transition" id="app-experience" aria-label="The reading experience begins">
+          <div className="app-transition__reveal" aria-hidden="true" />
+          <div className="ir-wrap app-transition__content">
+            <span className="ir-eyebrow">The reading experience</span>
+            <p className="ir-heading">A whole world<br /><em>opens here.</em></p>
+            <span className="app-transition__hint">Scroll to turn the page <ArrowDown size={16} /></span>
+          </div>
+        </section>
+        <ScrollExperience />
 
         <section className="app-features ir-wrap">
           <div className="app-features__intro"><span className="ir-eyebrow">A little less noise</span><h2 className="ir-heading">Made for <em>the story.</em></h2><p>The kind of details that disappear when you&apos;re deep in a chapter.</p></div>
