@@ -1,8 +1,25 @@
 import React from 'react';
 import { X } from 'lucide-react';
 
-export function AuthorModal({ open, onClose }) {
+const STORY_NOTES = {
+  xyz: {
+    eyebrow: 'On Cold Filter Coffee',
+    text: 'Cold Filter Coffee started from noticing how much goes unsaid in South Indian middle-class houses—money, pride, old debts, and people who show love by paying a bill without mentioning it.',
+  },
+  aathi: {
+    eyebrow: 'On Aathi',
+    text: 'Aathi grew out of Cauvery-delta folklore, old family wells, and the quiet dread of things villages agree never to speak aloud—told through a forensic pathologist who only trusts what she can examine.',
+  },
+  blueprints: {
+    eyebrow: 'On Blueprints for Tomorrow',
+    text: 'Blueprints for Tomorrow is an experiment in telling a story with monsoon rain, sound, and pauses instead of just paragraphs—following a twenty-two-year-old holding her household together one shift at a time.',
+  },
+};
+
+export function AuthorModal({ open, onClose, story = null }) {
   if (!open) return null;
+
+  const storyNote = story ? STORY_NOTES[story.id] : null;
 
   return (
     <div
@@ -21,7 +38,7 @@ export function AuthorModal({ open, onClose }) {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="ir-eyebrow" style={{ marginBottom: '0.5rem' }}>
-                About the Writer
+                {story ? `About the Writer · ${story.title}` : 'About the Writer'}
               </p>
               <h2 id="author-dialog-title" className="ir-heading" style={{ fontSize: '2rem' }}>
                 Winter
@@ -42,14 +59,26 @@ export function AuthorModal({ open, onClose }) {
             style={{ color: 'var(--ink-soft)', fontSize: '1.04rem', lineHeight: 1.7 }}
           >
             <p>
-              I write under Winter mostly so my actual day-job colleagues don&apos;t accidentally stumble into thirty chapters of family arguments over morning tiffin. I work with software during the week and write late at night once the traffic on OMR finally dies down.
+              I write under Winter so my fiction can live in its own quiet space away from my day job. I work in software during the week and write late at night in Chennai once the traffic on OMR finally dies down.
             </p>
             <p>
-              I built Inkwell Reveries because I got tired of posting chapters onto platforms where they vanish under algorithmic feeds or turn into endless word-count races. I wanted one quiet corner on the internet that actually looks like a book.
+              I built Inkwell Reveries because I got tired of posting chapters onto platforms where they vanish under algorithmic feeds or turn into endless word-count races. I wanted one quiet corner on the internet that actually looks and feels like a book.
             </p>
-            <p>
-              <em>Cold Filter Coffee</em> started from noticing how much goes unsaid in South Indian middle-class houses—money, pride, old debts, and people who show love by paying a bill without mentioning it. <em>Blueprints for Tomorrow</em> is my attempt at telling a story with rain, sound, and pauses instead of just paragraphs.
-            </p>
+            {storyNote ? (
+              <div
+                className="pt-3"
+                style={{ borderTop: '1px solid var(--rule)' }}
+              >
+                <p className="ir-eyebrow" style={{ marginBottom: '0.35rem' }}>
+                  {storyNote.eyebrow}
+                </p>
+                <p style={{ margin: 0 }}>{storyNote.text}</p>
+              </div>
+            ) : (
+              <p>
+                Most of what I write is rooted in South India—slow-burn family dramas, Cauvery-delta folk horror, and visual stories built around atmosphere and quiet endurance.
+              </p>
+            )}
           </div>
 
           <div

@@ -258,6 +258,11 @@ export default function App() {
   const [authInitialTab, setAuthInitialTab] = useState('login');
   const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [authorModalOpen, setAuthorModalOpen] = useState(false);
+  const [authorModalStory, setAuthorModalStory] = useState(null);
+  const openAuthorModal = (story = null) => {
+    setAuthorModalStory(story);
+    setAuthorModalOpen(true);
+  };
   const [authNotice, setAuthNotice] = useState('');
   const [xyzScrollRequest, setXyzScrollRequest] = useState(null);
   const [bpCopiedLink, setBpCopiedLink] = useState(false);
@@ -1036,7 +1041,7 @@ export default function App() {
           user={user}
           onOpenAuth={handleOpenAuth}
           onOpenAccount={() => setAccountModalOpen(true)}
-          onOpenAuthor={() => setAuthorModalOpen(true)}
+          onOpenAuthor={() => openAuthorModal(fallbackNoticeStory)}
           onEditInStudio={(sId, cId) => openAdminPanel({ storyId: sId, chapterId: cId })}
           onBackToAdmin={
             isAdmin
@@ -1064,7 +1069,11 @@ export default function App() {
           onJumpToPassage={handleJumpToPassage}
           onOpenAdminPanel={() => openAdminPanel(null)}
         />
-        <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
+        <AuthorModal
+          open={authorModalOpen}
+          onClose={() => setAuthorModalOpen(false)}
+          story={authorModalStory || fallbackNoticeStory}
+        />
       </>
     );
   }
@@ -1095,7 +1104,26 @@ export default function App() {
   const hasStageChars = (currentLine?.stageChars || []).length > 0;
 
   const bpStats = statsSummary.blueprints || { views: 0, likes: 0, comments: 0 };
-  const featuredStory = cmsStories.find((s) => s.id === 'xyz') ||
+  // Feature the story with the most recently published chapter in the hero and "Now serialising".
+  const parsePublishedDateMs = (dateStr) => {
+    const m = String(dateStr || '')
+      .trim()
+      .match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+    if (!m) return 0;
+    const months = {
+      jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5,
+      jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11,
+    };
+    const monthIdx = months[m[2].toLowerCase()];
+    return monthIdx === undefined ? 0 : Date.UTC(Number(m[3]), monthIdx, Number(m[1]));
+  };
+  const featuredStory =
+    [...cmsStories].sort((a, b) => {
+      const aLatest = (a.chapters || []).slice(-1)[0]?.publishedAt;
+      const bLatest = (b.chapters || []).slice(-1)[0]?.publishedAt;
+      return parsePublishedDateMs(bLatest) - parsePublishedDateMs(aLatest);
+    })[0] ||
+    cmsStories.find((s) => s.id === 'aathi') ||
     cmsStories[0] || {
       id: 'xyz',
       slug: 'cold-filter-coffee',
@@ -1108,6 +1136,23 @@ export default function App() {
         'On farewell night at Sri Venkateswara Institute of Technology, three hundred seniors celebrate their offer letters inside the auditorium. Outside on the concrete steps, Dev sits alone with a cold cup of coffee—and the quiet weight of a sacrifice nobody knows about.',
       chapters: [],
     };
+  const FEATURED_SPOTLIGHT = {
+    aathi: {
+      headline: 'Seven days in a Cauvery-delta village — new chapters every Friday.',
+      quote: null,
+    },
+    xyz: {
+      headline: 'Thirty-three chapters across Chennai and Bengaluru, still going.',
+      quote: {
+        text: '“Swapna ke paas koi nahi hai. Mere paas ek chhat hai, ek steady naukri hai, aur itni himmat hai ki main uska bhavishya bana sakoon.”',
+        cite: 'Chapter Twenty-Nine — Monday Night',
+      },
+    },
+  };
+  const featuredSpotlight = FEATURED_SPOTLIGHT[featuredStory.id] || {
+    headline: `${featuredStory.title} — serialised in Chennai.`,
+    quote: null,
+  };
   const featuredChapters = featuredStory.chapters || [];
   const featuredStats = statsSummary[featuredStory.id] || { views: 0, likes: 0, comments: 0 };
   const latestFeaturedIdx = Math.max(0, featuredChapters.length - 1);
@@ -1160,7 +1205,7 @@ export default function App() {
               </a>
               <a href="#featured">Latest</a>
               <a href="#writers">Writers</a>
-              <button type="button" onClick={() => setAuthorModalOpen(true)}>
+              <button type="button" onClick={() => openAuthorModal(null)}>
                 About Winter
               </button>
             </nav>
@@ -1314,12 +1359,12 @@ export default function App() {
 
                 <div className="ir-feature__body">
                   <p className="ir-eyebrow">{(featuredStory.tags || []).join(' · ')}</p>
-                  <h3>Thirty chapters across Chennai and Bengaluru, still going.</h3>
+                  <h3>{featuredSpotlight.headline}</h3>
                   <p className="ir-feature__byline">
                     by{' '}
                     <button
                       type="button"
-                      onClick={() => setAuthorModalOpen(true)}
+                      onClick={() => openAuthorModal(featuredStory)}
                       className="ir-section-link"
                       style={{ textTransform: 'none', letterSpacing: 'normal', fontFamily: 'inherit', fontSize: 'inherit', fontStyle: 'italic' }}
                     >
@@ -1329,10 +1374,12 @@ export default function App() {
                   </p>
                   <p className="ir-feature__text">{featuredStory.synopsis}</p>
 
-                  <blockquote className="ir-feature__quote">
-                    “Swapna ke paas koi nahi hai. Mere paas ek chhat hai, ek steady naukri hai, aur itni himmat hai ki main uska bhavishya bana sakoon.”
-                    <cite>Chapter Twenty-Nine — Monday Night</cite>
-                  </blockquote>
+                  {featuredSpotlight.quote && (
+                    <blockquote className="ir-feature__quote">
+                      {featuredSpotlight.quote.text}
+                      <cite>{featuredSpotlight.quote.cite}</cite>
+                    </blockquote>
+                  )}
 
                   <ol className="ir-chapter-list">
                     {recentThreeFeatured.map(({ ch, idx, meta }, pos) => (
@@ -1468,10 +1515,11 @@ export default function App() {
                           type="button"
                           tabIndex={idx === quoteIdx ? 0 : -1}
                           onClick={() => {
-                            if (q.storyId === 'xyz') {
-                              openStoryChapter(featuredStory, q.chapterIdx);
-                            } else {
+                            if (q.storyId === 'blueprints') {
                               openBlueprintsChapter(q.chapterIdx, 0);
+                            } else {
+                              const targetStory = cmsStories.find((s) => s.id === q.storyId) || featuredStory;
+                              openStoryChapter(targetStory, q.chapterIdx);
                             }
                           }}
                           className="ir-quote-cite-btn"
@@ -1665,7 +1713,7 @@ export default function App() {
                     Inkwell <em>Reveries</em>
                   </span>
                 </button>
-                <p>Two stories written after hours in Chennai, kept here without clutter.</p>
+                <p>{totalWorksCount === 2 ? 'Two stories' : `${totalWorksCount} stories`} written after hours in Chennai, kept here without clutter.</p>
               </div>
 
               <div className="ir-footer-col">
@@ -1702,7 +1750,7 @@ export default function App() {
                 <h3>The press</h3>
                 <ul>
                   <li>
-                    <button type="button" onClick={() => setAuthorModalOpen(true)}>
+                    <button type="button" onClick={() => openAuthorModal(null)}>
                       About Winter
                     </button>
                   </li>
@@ -1831,7 +1879,11 @@ export default function App() {
           onJumpToPassage={handleJumpToPassage}
           onOpenAdminPanel={() => openAdminPanel(null)}
         />
-        <AuthorModal open={authorModalOpen} onClose={() => setAuthorModalOpen(false)} />
+        <AuthorModal
+          open={authorModalOpen}
+          onClose={() => setAuthorModalOpen(false)}
+          story={authorModalStory}
+        />
       </div>
     );
   }
