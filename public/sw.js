@@ -1,4 +1,4 @@
-const CACHE = 'inkwell-app-shell-v2';
+const CACHE = 'inkwell-app-shell-v3';
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/app-icon-192.png', '/app-icon-512.png'];
 
 self.addEventListener('install', (event) => {

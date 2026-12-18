@@ -56,6 +56,7 @@ import { pluralize, toRoman } from './lib/roman';
 import { BrandMark } from './components/BrandMark';
 import { ChapterSelect } from './components/ChapterSelect';
 import { GetAppPage } from './components/GetAppPage';
+import { InstalledLibrary } from './components/InstalledLibrary';
 import coldFilterCover from './assets/cold-filter-coffee-cover.png';
 import blueprintsCover from './assets/blueprints-for-tomorrow-cover.jpg';
 
@@ -225,6 +226,24 @@ export default function App() {
     parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '', INITIAL_CHAPTERS)
   );
   const [pwaInstallPrompt, setPwaInstallPrompt] = useState(null);
+  const installedPreview = import.meta.env.DEV && new URLSearchParams(window.location.search).has('preview-installed');
+  const [isStandalone, setIsStandalone] = useState(() =>
+    installedPreview || window.matchMedia('(display-mode: standalone)').matches || Boolean(window.navigator.standalone)
+  );
+  useEffect(() => {
+    const mode = window.matchMedia('(display-mode: standalone)');
+    const update = () => setIsStandalone(installedPreview || mode.matches || Boolean(window.navigator.standalone));
+    mode.addEventListener('change', update);
+    window.addEventListener('appinstalled', update);
+    return () => {
+      mode.removeEventListener('change', update);
+      window.removeEventListener('appinstalled', update);
+    };
+  }, [installedPreview]);
+  useEffect(() => {
+    document.documentElement.dataset.inkwellInstalled = String(isStandalone);
+    return () => { delete document.documentElement.dataset.inkwellInstalled; };
+  }, [isStandalone]);
 
   const [mode, setMode] = useState('player'); // 'player' | 'studio'
   const [chapterIdx, setChapterIdx] = useState(() => {
@@ -1161,6 +1180,7 @@ export default function App() {
           themeKey={themeKey}
           onToggleTheme={toggleTheme}
           scrollRequest={xyzScrollRequest}
+          installed={isStandalone}
         />
         <AuthModal
           key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
@@ -1288,6 +1308,43 @@ export default function App() {
       : 0;
 
   // LIBRARY / LANDING PAGE (Inkwell Reveries Editorial Design)
+  if (!started && isStandalone) {
+    return (
+      <>
+        <InstalledLibrary
+          stories={cmsStories}
+          blueprints={blueprintsWebStory}
+          ready={cmsReady}
+          progress={savedFeaturedProgress}
+          user={user}
+          themeKey={themeKey}
+          onOpenStory={openStoryCover}
+          onOpenBlueprints={() => openBlueprintsChapter(0, 0)}
+          onContinue={() => navigateHash(savedFeaturedProgress.hash)}
+          onToggleTheme={toggleTheme}
+          onOpenAccount={() => setAccountModalOpen(true)}
+          onOpenAuth={() => handleOpenAuth()}
+        />
+        <AuthModal
+          key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
+          open={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          notice={authNotice}
+          initialTab={authInitialTab}
+        />
+        <AccountModal
+          key={user?.id || 'guest'}
+          open={accountModalOpen}
+          onClose={() => setAccountModalOpen(false)}
+          user={user}
+          stories={cmsStories}
+          onSignOut={handleSignOut}
+          onJumpToPassage={handleJumpToPassage}
+          onOpenAdminPanel={() => openAdminPanel(null)}
+        />
+      </>
+    );
+  }
   if (!started) {
     return (
       <div className="ir-page">

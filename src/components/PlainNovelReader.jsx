@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Edit3, Link2, Moon, Sun } from 'lucide-react';
+import { BookOpen, Check, Edit3, Link2, Moon, Sun } from 'lucide-react';
 import { ChapterEngagement } from './ChapterEngagement';
 import { ChapterProseBody } from './ChapterProseBody';
 import {
@@ -47,6 +47,7 @@ export function PlainNovelReader({
   themeKey,
   onToggleTheme,
   scrollRequest = null,
+  installed = false,
 }) {
   const [readSize, setReadSize] = useState(() => {
     try {
@@ -907,6 +908,13 @@ export function PlainNovelReader({
           </div>
         )}
       </main>
+      {installed && (
+        <nav className="installed-reader-tabs" aria-label="App navigation">
+          <button type="button" onClick={onBackToLibrary}><BookOpen size={19} />Library</button>
+          <button type="button" className="installed-reader-tabs__current" onClick={onNavigateCover} aria-current="page"><BookOpen size={19} />Chapters</button>
+          <button type="button" onClick={onToggleTheme}>{themeKey === 'night' ? <Sun size={19} /> : <Moon size={19} />}{themeKey === 'night' ? 'Paper' : 'Night'}</button>
+        </nav>
+      )}
 
       <footer className="ir-footer">
         <div className="ir-wrap">
