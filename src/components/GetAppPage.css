@@ -98,7 +98,7 @@
 @keyframes app-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 .app-transition { position: relative; height: 100svh; min-height: 500px; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: #101719; }
 .app-transition__reveal { position: absolute; inset: 0; background: #e8dfcf; clip-path: circle(0% at 50% 50%); }
-.app-transition__reveal::after { content: ""; position: absolute; width: min(70vw, 840px); height: min(70vw, 840px); border: 1px solid #b6a58855; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 95px #b6a58812, 0 0 0 190px #b6a5880b; }
+.app-transition__rings { position: absolute; width: min(70vw, 840px); height: min(70vw, 840px); border: 1px solid #b6a58855; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 0 95px #b6a58812, 0 0 0 190px #b6a5880b; }
 .app-transition__content { position: relative; z-index: 1; width: 100%; text-align: center; color: #29241d; }
 .app-transition__content .ir-eyebrow { color: #9f7842; }
 .app-page .app-transition__content .ir-heading { margin: 1.5rem 0; color: #29241d; font-size: clamp(3.7rem, 9vw, 9rem); line-height: .85; letter-spacing: -.035em; }
@@ -108,6 +108,11 @@
 .app-walk { background: #e8dfcf; color: #29241d; }
 .app-walk__stage { position: relative; height: 100svh; min-height: 660px; display: flex; align-items: center; overflow: hidden; }
 .app-walk__night-layer { position: absolute; inset: 0; z-index: 0; background: #1b211f; clip-path: inset(0 0 0 100%); pointer-events: none; }
+.app-walk__exit-layer { position: absolute; z-index: 3; inset: 0; display: grid; place-items: center; background: var(--paper); clip-path: circle(0% at 50% 50%); pointer-events: none; }
+.app-walk__exit-copy { text-align: center; color: var(--ink); }
+.app-walk__exit-copy .ir-eyebrow { color: var(--gold); }
+.app-walk__exit-copy h2 { font-size: clamp(3.6rem, 7vw, 7rem); line-height: .94; margin: .8rem auto 1.2rem; }
+.app-walk__exit-copy p { max-width: 30rem; font: 1.3rem/1.4 var(--serif); color: var(--ink-soft); margin: 0 auto; }
 .app-walk__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1rem, 4vw, 4rem); }
 .app-walk__copy h2 { font-size: clamp(4rem, 7vw, 7.5rem); line-height: .9; margin: .8rem 0 2.2rem; color: #29241d; }
 .app-walk__copy h2 em { color: #9f7842; }
@@ -126,12 +131,13 @@
 .app-walk__visual .app-device { position: relative; z-index: 1; will-change: transform; }
 
 /* Product details use the real art, not hand-drawn fake photography. */
-.app-finale { position: relative; isolation: isolate; background: var(--paper); }
+.app-finale { position: relative; isolation: isolate; background: var(--paper); margin-top: -28svh; }
 .app-finale__ink { position: absolute; z-index: 0; inset: 0; background: #171917; clip-path: circle(0% at 50% 85%); pointer-events: none; }
 .app-finale > section { position: relative; z-index: 1; }
-.app-features { padding-block: clamp(5rem, 9vw, 9rem); }
+.app-features { padding-block: clamp(2rem, 5vw, 5rem); }
 .app-finale .app-features { padding-bottom: 0; }
 .app-features__intro { max-width: 39rem; text-align: center; margin: 0 auto clamp(4rem, 8vw, 7rem); }
+.app-features__intro--static { display: none; }
 .app-features__intro h2 { font-size: clamp(3.6rem, 6vw, 6rem); margin: 0; }
 .app-features__intro p { font: 1.3rem/1.4 var(--serif); color: var(--ink-soft); }
 .app-feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(3rem, 7vw, 7rem); align-items: center; margin-bottom: clamp(5rem, 10vw, 10rem); }
@@ -190,6 +196,7 @@
   .app-feature { gap: 3rem; }
 }
 @media (max-width: 740px) {
+  .app-finale { margin-top: -15svh; }
   .app-page .ir-nav { display: none; }
   .app-hero__grid, .app-feature, .app-feature--shelf { grid-template-columns: 1fr; }
   .app-hero__copy h1 { font-size: clamp(3.8rem, 12vw, 5.6rem); }
@@ -228,6 +235,9 @@
   .app-feature__book { width: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .app-finale { margin-top: 0; }
+  .app-walk__exit-layer { display: none; }
+  .app-features__intro--static { display: block; }
   .app-finale__ink { clip-path: inset(0); }
   .app-finale .app-features { background: var(--paper); }
   .app-finale .app-endnote { background: #171917; }

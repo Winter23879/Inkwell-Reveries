@@ -111,6 +111,18 @@ function ScrollExperience() {
       const nightProse = root.querySelector('.app-device__view--night .demo-reading__prose');
       const phoneChrome = root.querySelectorAll('.app-device__masthead, .app-device__status');
       const nightLayer = root.querySelector('.app-walk__night-layer');
+      const exitLayer = root.querySelector('.app-walk__exit-layer');
+      const exitCopy = root.querySelectorAll('.app-walk__exit-copy > *');
+      gsap.fromTo(root.querySelector('.app-walk__copy'),
+        { y: 90, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, ease: 'none', scrollTrigger: {
+          trigger: root, start: 'top bottom', end: 'top 18%', scrub: 0.45, invalidateOnRefresh: true,
+        } });
+      gsap.fromTo(root.querySelector('.app-walk__visual'),
+        { y: 150, autoAlpha: 0 },
+        { y: 0, autoAlpha: 1, ease: 'none', scrollTrigger: {
+          trigger: root, start: 'top 85%', end: 'top 12%', scrub: 0.55, invalidateOnRefresh: true,
+        } });
       const getCoverBounds = () => {
         const book = bookImage.getBoundingClientRect();
         const windowRect = viewWindow.getBoundingClientRect();
@@ -143,15 +155,15 @@ function ScrollExperience() {
         scrollTrigger: {
           trigger: root,
           start: 'top top',
-          end: '+=260%',
+           end: '+=340%',
           pin: root.querySelector('.app-walk__stage'),
           scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: ({ progress }) => {
-            const index = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
-            dots.forEach((dot, i) => dot.classList.toggle('is-current', i === index));
-            root.classList.toggle('is-night', progress > 0.8);
+             const index = progress < 0.26 ? 0 : progress < 0.54 ? 1 : 2;
+             dots.forEach((dot, i) => dot.classList.toggle('is-current', i === index));
+             root.classList.toggle('is-night', progress > 0.62);
           },
         },
       });
@@ -185,7 +197,9 @@ function ScrollExperience() {
         .to(captions[1], { autoAlpha: 0, y: -26, duration: 0.28 }, 1.94)
         .to(captions[2], { autoAlpha: 1, y: 0, duration: 0.38 }, 2.02)
         .fromTo(captions[2].querySelectorAll('h3, p'), { y: 20, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.1, duration: 0.55 }, 2.03)
-        .to(nightProse, { y: -88, duration: 0.8 }, 2.35);
+        .to(nightProse, { y: -88, duration: 0.8 }, 2.35)
+        .fromTo(exitLayer, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(160% at 50% 50%)', duration: 0.85, ease: 'power2.inOut' }, 3.15)
+        .fromTo(exitCopy, { y: 45, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.08 }, 3.2);
     }, root);
     return () => context.revert();
   }, []);
@@ -206,6 +220,13 @@ function ScrollExperience() {
             <div className="app-walk__dots" aria-hidden="true"><i className="app-walk__dot is-current" /><i className="app-walk__dot" /><i className="app-walk__dot" /></div>
           </div>
             <div className="app-walk__visual"><div className="app-walk__glow" /><PhoneDemo scroll /></div>
+        </div>
+        <div className="app-walk__exit-layer">
+          <div className="ir-wrap app-walk__exit-copy">
+            <span className="ir-eyebrow">A little less noise</span>
+            <h2 className="ir-heading">Made for <em>the story.</em></h2>
+            <p>The kind of details that disappear when you&apos;re deep in a chapter.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -263,6 +284,7 @@ export function GetAppPage({
   useLayoutEffect(() => {
     const page = pageRef.current;
     if (!page || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let updateFinaleText = () => {};
     const context = gsap.context(() => {
       gsap.fromTo(
         '.app-hero__copy > .ir-eyebrow, .app-hero__copy > h1, .app-hero__copy > p, .app-hero__actions, .app-hero__note',
@@ -287,12 +309,23 @@ export function GetAppPage({
           { clipPath: () => `circle(180% at 50% ${inkOrigin()})`, duration: 1, ease: 'none' }, 0)
         .to(finale.querySelectorAll('.app-feature--shelf .app-feature__copy h3, .app-feature--shelf .app-feature__copy p, .app-feature--shelf .app-feature__link'),
           { color: '#f4efe6', duration: 0.18 }, 0.07)
-        .fromTo(endnote.querySelectorAll('.app-endnote__content > svg, .app-endnote__content > .ir-eyebrow, .app-endnote__line, .app-endnote__content > p, .app-endnote__actions, .app-endnote__note'),
-          { y: 38, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.07, ease: 'power2.out' }, 0.36);
+      const finaleLines = [...endnote.querySelectorAll('.app-endnote__content > svg, .app-endnote__content > .ir-eyebrow, .app-endnote__line, .app-endnote__content > p, .app-endnote__actions, .app-endnote__note')];
+      updateFinaleText = () => {
+        const position = (window.innerHeight * 0.82 - endnote.getBoundingClientRect().top) / (window.innerHeight * 0.74);
+        finaleLines.forEach((element, index) => {
+          const amount = gsap.utils.clamp(0, 1, (position - index * 0.09) / 0.38);
+          gsap.set(element, {
+            autoAlpha: amount,
+            y: (1 - amount) * 60,
+            filter: `blur(${(1 - amount) * 8}px)`,
+          });
+        });
+      };
+      updateFinaleText();
       const bridge = page.querySelector('.app-transition');
       const bridgeReveal = bridge.querySelector('.app-transition__reveal');
       const bridgeContent = bridge.querySelector('.app-transition__content');
+      const bridgeRings = bridge.querySelector('.app-transition__rings');
       gsap.timeline({
         scrollTrigger: {
           trigger: bridge,
@@ -306,11 +339,7 @@ export function GetAppPage({
       })
         .fromTo(bridgeReveal, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(160% at 50% 50%)', duration: 1, ease: 'none' }, 0)
         .fromTo(bridgeContent, { y: 65, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35 }, 0.3)
-        .to(bridgeContent, { y: -30, autoAlpha: 0, duration: 0.25 }, 0.75);
-      gsap.fromTo('.app-features__intro > *', { y: 25, autoAlpha: 0 }, {
-        y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.1, ease: 'power2.out',
-        scrollTrigger: { trigger: '.app-features__intro', start: 'top 80%', toggleActions: 'play none none reverse' },
-      });
+        .to(bridgeRings, { autoAlpha: 0, duration: 0.25 }, 0.72);
       gsap.fromTo('.app-feature__phone--paper', { x: -65, autoAlpha: 0 }, {
         x: 0, autoAlpha: 1, duration: 1.1, ease: 'power3.out',
         scrollTrigger: { trigger: '.app-feature__visual--modes', start: 'top 78%', toggleActions: 'play none none reverse' },
@@ -330,7 +359,15 @@ export function GetAppPage({
         });
       });
     }, page);
-    return () => context.revert();
+    ScrollTrigger.sort();
+    ScrollTrigger.refresh();
+    window.addEventListener('scroll', updateFinaleText, { passive: true });
+    window.addEventListener('resize', updateFinaleText);
+    return () => {
+      window.removeEventListener('scroll', updateFinaleText);
+      window.removeEventListener('resize', updateFinaleText);
+      context.revert();
+    };
   }, []);
 
   return (
@@ -377,7 +414,7 @@ export function GetAppPage({
         </section>
 
         <section className="app-transition" id="app-experience" aria-label="The reading experience begins">
-          <div className="app-transition__reveal" aria-hidden="true" />
+          <div className="app-transition__reveal" aria-hidden="true"><div className="app-transition__rings" /></div>
           <div className="ir-wrap app-transition__content">
             <span className="ir-eyebrow">The reading experience</span>
             <p className="ir-heading">A whole world<br /><em>opens here.</em></p>
@@ -389,7 +426,7 @@ export function GetAppPage({
         <div className="app-finale">
           <div className="app-finale__ink" aria-hidden="true" />
           <section className="app-features ir-wrap">
-          <div className="app-features__intro"><span className="ir-eyebrow">A little less noise</span><h2 className="ir-heading">Made for <em>the story.</em></h2><p>The kind of details that disappear when you&apos;re deep in a chapter.</p></div>
+            <div className="app-features__intro app-features__intro--static"><span className="ir-eyebrow">A little less noise</span><h2 className="ir-heading">Made for <em>the story.</em></h2><p>The kind of details that disappear when you&apos;re deep in a chapter.</p></div>
           <article className="app-feature">
             <div className="app-feature__visual app-feature__visual--modes">
               <div className="app-feature__phone app-feature__phone--paper"><PhoneDemo active="paper" /></div>
