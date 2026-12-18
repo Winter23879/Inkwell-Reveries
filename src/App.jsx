@@ -280,6 +280,8 @@ export default function App() {
   const [quoteFading, setQuoteFading] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [chapterCardDismissedId, setChapterCardDismissedId] = useState('');
+  const [pageCurtain, setPageCurtain] = useState('idle'); // 'idle' | 'in' | 'out'
+  const curtainTimerRef = useRef([]);
   const playerShellRef = useRef(null);
 
   const penName = user?.user_metadata?.pen_name || user?.email?.split('@')[0] || '';
@@ -416,7 +418,7 @@ export default function App() {
       .then((list) => {
         if (!cancelled) setAdminCmsStories(list);
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       cancelled = true;
     };
@@ -446,7 +448,7 @@ export default function App() {
         if (cancelled || !full) return;
         setLoadedChapterMap((prev) => ({ ...prev, [full.id]: full }));
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       cancelled = true;
     };
@@ -759,7 +761,7 @@ export default function App() {
 
     if (!user?.id) return undefined;
     const timer = setTimeout(() => {
-      saveReaderBookmark('blueprints', chapter.id, safeLineIdx, user.id).catch(() => {});
+      saveReaderBookmark('blueprints', chapter.id, safeLineIdx, user.id).catch(() => { });
       setBpBookmark({ chapter_id: chapter.id, paragraph_idx: safeLineIdx });
     }, 1200);
     return () => clearTimeout(timer);
@@ -924,6 +926,53 @@ export default function App() {
     await supabase.auth.signOut();
   }, []);
 
+  useEffect(() => {
+    return () => {
+      curtainTimerRef.current.forEach((id) => clearTimeout(id));
+      curtainTimerRef.current = [];
+    };
+  }, []);
+
+  const navigateWithCurtain = useCallback((targetHash) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.location.hash = targetHash;
+      return;
+    }
+    curtainTimerRef.current.forEach((id) => clearTimeout(id));
+    curtainTimerRef.current = [];
+    setPageCurtain('in');
+    const t1 = setTimeout(() => {
+      window.location.hash = targetHash;
+      setPageCurtain('out');
+      const t2 = setTimeout(() => {
+        setPageCurtain('idle');
+      }, 360);
+      curtainTimerRef.current.push(t2);
+    }, 240);
+    curtainTimerRef.current.push(t1);
+  }, []);
+
+  const openGetApp = useCallback(
+    (event) => {
+      if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1)) {
+        return;
+      }
+      if (event) event.preventDefault();
+      navigateWithCurtain('#/app');
+    },
+    [navigateWithCurtain]
+  );
+
+  const pageCurtainNode =
+    pageCurtain !== 'idle' ? (
+      <div className={`ir-page-curtain ir-page-curtain--${pageCurtain}`} aria-hidden="true">
+        <BrandMark />
+        <span className="ir-page-curtain__label">
+          Inkwell <em>Reveries</em>
+        </span>
+      </div>
+    ) : null;
+
   const handleSubscribeNewsletter = async (e) => {
     e.preventDefault();
     const clean = newsletterEmail.trim().toLowerCase();
@@ -1023,40 +1072,46 @@ export default function App() {
 
   if (route.screen === 'app') {
     return (
-      <GetAppPage
-        themeKey={themeKey}
-        onToggleTheme={toggleTheme}
-        onBackToLibrary={openLibrary}
-        user={user}
-        penName={penName}
-        installPrompt={pwaInstallPrompt}
-        onInstallPromptUsed={() => setPwaInstallPrompt(null)}
-        isAdmin={isAdmin}
-        onOpenAdmin={() => openAdminPanel(null)}
-        onOpenAccount={() => setAccountModalOpen(true)}
-        onOpenAuth={() => handleOpenAuth()}
-        authModal={
-          <AuthModal
-            key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
-            open={authModalOpen}
-            onClose={() => setAuthModalOpen(false)}
-            notice={authNotice}
-            initialTab={authInitialTab}
-          />
-        }
-        accountModal={
-          <AccountModal
-            key={user?.id || 'guest'}
-            open={accountModalOpen}
-            onClose={() => setAccountModalOpen(false)}
-            user={user}
-            stories={cmsStories}
-            onSignOut={handleSignOut}
-            onJumpToPassage={handleJumpToPassage}
-            onOpenAdminPanel={() => openAdminPanel(null)}
-          />
-        }
-      />
+      <>
+        <GetAppPage
+          themeKey={themeKey}
+          onToggleTheme={toggleTheme}
+          onBackToLibrary={(event) => {
+            if (event) event.preventDefault();
+            navigateWithCurtain('#/');
+          }}
+          user={user}
+          penName={penName}
+          installPrompt={pwaInstallPrompt}
+          onInstallPromptUsed={() => setPwaInstallPrompt(null)}
+          isAdmin={isAdmin}
+          onOpenAdmin={() => openAdminPanel(null)}
+          onOpenAccount={() => setAccountModalOpen(true)}
+          onOpenAuth={() => handleOpenAuth()}
+          authModal={
+            <AuthModal
+              key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
+              open={authModalOpen}
+              onClose={() => setAuthModalOpen(false)}
+              notice={authNotice}
+              initialTab={authInitialTab}
+            />
+          }
+          accountModal={
+            <AccountModal
+              key={user?.id || 'guest'}
+              open={accountModalOpen}
+              onClose={() => setAccountModalOpen(false)}
+              user={user}
+              stories={cmsStories}
+              onSignOut={handleSignOut}
+              onJumpToPassage={handleJumpToPassage}
+              onOpenAdminPanel={() => openAdminPanel(null)}
+            />
+          }
+        />
+        {pageCurtainNode}
+      </>
     );
   }
 
@@ -1227,8 +1282,8 @@ export default function App() {
   const savedFeaturedProgress = loadSavedProgress();
   const continueFeaturedIdx =
     savedFeaturedProgress?.storyId === featuredStory.id &&
-    Number.isFinite(savedFeaturedProgress.chapterIdx) &&
-    featuredChapters.length > 0
+      Number.isFinite(savedFeaturedProgress.chapterIdx) &&
+      featuredChapters.length > 0
       ? Math.min(featuredChapters.length - 1, Math.max(0, savedFeaturedProgress.chapterIdx))
       : 0;
 
@@ -1266,7 +1321,11 @@ export default function App() {
             </nav>
 
             <div className="ir-header-tools">
-              <a href="#/app" className="ir-icon-btn ir-icon-btn--bordered ir-get-app-link">
+              <a
+                href="#/app"
+                onClick={openGetApp}
+                className="ir-icon-btn ir-icon-btn--bordered ir-get-app-link"
+              >
                 Get the App
               </a>
               <button
@@ -1838,7 +1897,11 @@ export default function App() {
               <div className="ir-footer-col">
                 <h3>Elsewhere</h3>
                 <ul>
-                  <li><a href="#/app">Get the App</a></li>
+                  <li>
+                    <a href="#/app" onClick={openGetApp}>
+                      Get the App
+                    </a>
+                  </li>
                   <li>
                     <a href="#about">The Thursday Letter</a>
                   </li>
@@ -1943,6 +2006,7 @@ export default function App() {
           onClose={() => setAuthorModalOpen(false)}
           story={authorModalStory}
         />
+        {pageCurtainNode}
       </div>
     );
   }
@@ -2024,11 +2088,10 @@ export default function App() {
             onClick={handleToggleBpHighlight}
             title={bpHighlights.has(safeLineIdx) ? 'Remove highlight' : 'Highlight this line'}
             aria-label="Highlight current line"
-            className={`inline-flex items-center gap-1 border px-2 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer ${
-              bpHighlights.has(safeLineIdx)
-                ? 'border-[#c9a86a] bg-[#c9a86a]/20 text-[#ece3d1]'
-                : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
-            }`}
+            className={`inline-flex items-center gap-1 border px-2 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer ${bpHighlights.has(safeLineIdx)
+              ? 'border-[#c9a86a] bg-[#c9a86a]/20 text-[#ece3d1]'
+              : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
+              }`}
           >
             <Highlighter className="w-3 h-3 text-[#c9a86a]" />
           </button>
@@ -2038,11 +2101,10 @@ export default function App() {
             onClick={handleSaveBpBookmark}
             title="Save reading position till this line"
             aria-label="Save reading line"
-            className={`inline-flex items-center gap-1 border px-2 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer ${
-              bpBookmark?.chapter_id === chapter.id && bpBookmark?.paragraph_idx === safeLineIdx
-                ? 'border-[#b06060] bg-[#b06060]/20 text-[#ece3d1]'
-                : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
-            }`}
+            className={`inline-flex items-center gap-1 border px-2 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer ${bpBookmark?.chapter_id === chapter.id && bpBookmark?.paragraph_idx === safeLineIdx
+              ? 'border-[#b06060] bg-[#b06060]/20 text-[#ece3d1]'
+              : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
+              }`}
           >
             <Bookmark className="w-3 h-3 text-[#c9a86a]" />
           </button>
@@ -2052,11 +2114,10 @@ export default function App() {
             onClick={handleCopyBpLink}
             title={bpCopiedLink ? 'Chapter link copied' : 'Copy direct chapter link'}
             aria-label="Copy chapter link"
-            className={`inline-flex items-center gap-1 border px-2 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer ${
-              bpCopiedLink
-                ? 'border-[#c9a86a] bg-[#c9a86a]/20 text-[#ece3d1]'
-                : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
-            }`}
+            className={`inline-flex items-center gap-1 border px-2 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer ${bpCopiedLink
+              ? 'border-[#c9a86a] bg-[#c9a86a]/20 text-[#ece3d1]'
+              : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
+              }`}
           >
             {bpCopiedLink ? (
               <Check className="w-3 h-3 text-[#c9a86a]" />
@@ -2078,11 +2139,10 @@ export default function App() {
           <button
             type="button"
             onClick={() => setAutoPlay((a) => !a)}
-            className={`inline-flex items-center gap-1 border px-2 sm:px-2.5 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer transition ${
-              autoPlay
-                ? 'border-[#c9a86a] bg-[#c9a86a]/20 text-[#ece3d1]'
-                : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
-            }`}
+            className={`inline-flex items-center gap-1 border px-2 sm:px-2.5 py-1.5 font-mono text-[11px] backdrop-blur-md cursor-pointer transition ${autoPlay
+              ? 'border-[#c9a86a] bg-[#c9a86a]/20 text-[#ece3d1]'
+              : 'border-white/20 bg-black/50 text-[#ece3d1] hover:border-[#c9a86a]'
+              }`}
           >
             {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
             <span className="hidden sm:inline">Auto</span>

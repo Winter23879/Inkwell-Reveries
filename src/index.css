@@ -1905,6 +1905,51 @@
 }
 .dust-mote { animation: dust-drift linear infinite; }
 
+.ir-page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  pointer-events: all;
+}
+
+.ir-page-curtain__label {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.ir-page-curtain__label em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.ir-page-curtain--in {
+  animation: ir-curtain-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.ir-page-curtain--out {
+  pointer-events: none;
+  animation: ir-curtain-out 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ir-curtain-in {
+  from { opacity: 0; transform: scale(1.01); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ir-curtain-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
