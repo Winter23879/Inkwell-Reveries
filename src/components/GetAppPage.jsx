@@ -19,7 +19,7 @@ const CLIPS = {
 function StoryCover({ story }) {
   if (story === 'coffee') return <img src={coffeeCover} alt="Cold Filter Coffee cover" />;
   if (story === 'blueprints') return <img src={blueprintsCover} alt="Blueprints for Tomorrow cover" />;
-  return <div className="app-aathi-cover" aria-label="Aathi cover concept"><span>INKWELL REVERIES</span><strong>Aathi</strong><small>A story by Winter</small></div>;
+  return <img src="/assets/aathi-cover.jpg" alt="Aathi cover" />;
 }
 
 function LibraryView() {
@@ -205,7 +205,7 @@ function ScrollExperience() {
             </div>
             <div className="app-walk__dots" aria-hidden="true"><i className="app-walk__dot is-current" /><i className="app-walk__dot" /><i className="app-walk__dot" /></div>
           </div>
-          <div className="app-walk__visual"><div className="app-walk__glow" /><PhoneDemo scroll /><span className="app-walk__footnote">INTERFACE PREVIEW · STORIES BY WINTER</span></div>
+            <div className="app-walk__visual"><div className="app-walk__glow" /><PhoneDemo scroll /></div>
         </div>
       </div>
     </section>
@@ -270,6 +270,20 @@ export function GetAppPage({
         { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.09, ease: 'power3.out' }
       );
       gsap.fromTo('.app-hero__scene', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power3.out' });
+      const endnote = page.querySelector('.app-endnote');
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: endnote,
+          start: 'top bottom',
+          end: 'top 15%',
+          scrub: 0.8,
+          invalidateOnRefresh: true,
+        },
+      })
+        .fromTo(endnote.querySelector('.app-endnote__reveal'), { clipPath: 'circle(0% at 50% 0%)' }, { clipPath: 'circle(180% at 50% 0%)', duration: 1, ease: 'none' }, 0)
+        .fromTo(endnote.querySelectorAll('.app-endnote__content > svg, .app-endnote__content > .ir-eyebrow, .app-endnote__line, .app-endnote__content > p, .app-endnote__actions, .app-endnote__note'),
+          { y: 38, autoAlpha: 0 },
+          { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.07, ease: 'power2.out' }, 0.36);
       const bridge = page.querySelector('.app-transition');
       const bridgeReveal = bridge.querySelector('.app-transition__reveal');
       const bridgeContent = bridge.querySelector('.app-transition__content');
@@ -319,7 +333,6 @@ export function GetAppPage({
           <button type="button" className="ir-brand" onClick={onBackToLibrary} aria-label="Inkwell Reveries, home"><BrandMark /><span className="ir-brand__name">Inkwell <em>Reveries</em></span></button>
           <nav className="ir-nav" aria-label="Primary"><a href="#/" onClick={onBackToLibrary}>Library</a><a href="#/app" aria-current="page">Get the App</a></nav>
           <div className="ir-header-tools">
-            <button type="button" className="app-header-download" onClick={downloadNow} disabled={installed}><Download size={14} /> {installed ? 'Installed' : 'Download now'}</button>
             <button type="button" className="ir-icon-btn" onClick={onToggleTheme} aria-pressed={themeKey === 'night'} aria-label={themeKey === 'night' ? 'Switch to Paper mode' : 'Switch to Night mode'}>{themeKey === 'night' ? <Sun size={16} /> : <Moon size={16} />}<span className="hidden sm:inline">{themeKey === 'night' ? 'Paper' : 'Night'}</span></button>
             {isAdmin && <button type="button" className="ir-icon-btn ir-icon-btn--bordered app-admin-link" onClick={onOpenAdmin}>Admin</button>}
             <button type="button" className="ir-icon-btn ir-icon-btn--bordered" onClick={user ? onOpenAccount : onOpenAuth}><span className="max-w-[90px] truncate">{user ? penName : 'Reader Pass'}</span></button>
@@ -381,7 +394,7 @@ export function GetAppPage({
           </article>
         </section>
 
-        <section className="app-endnote"><div className="ir-wrap"><BookOpen size={26} strokeWidth={1.3} /><span className="ir-eyebrow">Take the stories with you</span><h2 className="ir-heading">A place to return to, <em>wherever you are.</em></h2><p>Install Inkwell on your phone from the browser, free on Android and iPhone. No app-store account needed.</p><div className="app-endnote__actions"><button className="ir-btn ir-btn--solid" type="button" onClick={downloadNow} disabled={installed}><Download size={16} /> {installed ? 'Already installed' : 'Download now'}</button><a className="app-endnote__link" href="#/" onClick={onBackToLibrary}>Keep reading online <ArrowRight size={15} /></a></div><span className="app-endnote__note">A browser-installed app, not an App Store or Google Play listing.</span></div></section>
+        <section className="app-endnote"><div className="app-endnote__reveal" aria-hidden="true" /><div className="ir-wrap app-endnote__content"><BookOpen size={26} strokeWidth={1.3} /><span className="ir-eyebrow">Take the stories with you</span><h2 className="ir-heading"><span className="app-endnote__line">A place to return to,</span><em className="app-endnote__line">wherever you are.</em></h2><p>Install Inkwell on your phone from the browser, free on Android and iPhone. No app-store account needed.</p><div className="app-endnote__actions"><button className="ir-btn ir-btn--solid" type="button" onClick={downloadNow} disabled={installed}><Download size={16} /> {installed ? 'Already installed' : 'Download now'}</button><a className="app-endnote__link" href="#/" onClick={onBackToLibrary}>Keep reading online <ArrowRight size={15} /></a></div><span className="app-endnote__note">A browser-installed app, not an App Store or Google Play listing.</span></div></section>
       </main>
       <footer className="app-footer ir-wrap"><button type="button" className="ir-brand" onClick={onBackToLibrary}><BrandMark /><span className="ir-brand__name">Inkwell <em>Reveries</em></span></button><span>Written after hours in Chennai · © 2026 Winter</span><a href="#/" onClick={onBackToLibrary}>Back to the library ↑</a></footer>
       {installGuide && (
