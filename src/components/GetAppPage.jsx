@@ -270,17 +270,23 @@ export function GetAppPage({
         { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.09, ease: 'power3.out' }
       );
       gsap.fromTo('.app-hero__scene', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.2, ease: 'power3.out' });
-      const endnote = page.querySelector('.app-endnote');
+      const finale = page.querySelector('.app-finale');
+      const endnote = finale.querySelector('.app-endnote');
+      const inkOrigin = () => `${endnote.offsetTop + Math.min(endnote.offsetHeight * 0.22, 180)}px`;
       gsap.timeline({
         scrollTrigger: {
           trigger: endnote,
-          start: 'top bottom',
-          end: 'top 15%',
-          scrub: 0.8,
+          start: 'top 105%',
+          end: 'top 20%',
+          scrub: 0.5,
           invalidateOnRefresh: true,
         },
       })
-        .fromTo(endnote.querySelector('.app-endnote__reveal'), { clipPath: 'circle(0% at 50% 0%)' }, { clipPath: 'circle(180% at 50% 0%)', duration: 1, ease: 'none' }, 0)
+        .fromTo(finale.querySelector('.app-finale__ink'),
+          { clipPath: () => `circle(0% at 50% ${inkOrigin()})` },
+          { clipPath: () => `circle(180% at 50% ${inkOrigin()})`, duration: 1, ease: 'none' }, 0)
+        .to(finale.querySelectorAll('.app-feature--shelf .app-feature__copy h3, .app-feature--shelf .app-feature__copy p, .app-feature--shelf .app-feature__link'),
+          { color: '#f4efe6', duration: 0.18 }, 0.07)
         .fromTo(endnote.querySelectorAll('.app-endnote__content > svg, .app-endnote__content > .ir-eyebrow, .app-endnote__line, .app-endnote__content > p, .app-endnote__actions, .app-endnote__note'),
           { y: 38, autoAlpha: 0 },
           { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.07, ease: 'power2.out' }, 0.36);
@@ -290,15 +296,17 @@ export function GetAppPage({
       gsap.timeline({
         scrollTrigger: {
           trigger: bridge,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 0.7,
+          start: 'top top',
+          end: '+=110%',
+          pin: true,
+          scrub: 0.5,
+          anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       })
         .fromTo(bridgeReveal, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(160% at 50% 50%)', duration: 1, ease: 'none' }, 0)
-        .fromTo(bridgeContent, { y: 65, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.42 }, 0.27)
-        .to(bridgeContent, { y: -35, autoAlpha: 0, duration: 0.25 }, 0.76);
+        .fromTo(bridgeContent, { y: 65, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35 }, 0.3)
+        .to(bridgeContent, { y: -30, autoAlpha: 0, duration: 0.25 }, 0.75);
       gsap.fromTo('.app-features__intro > *', { y: 25, autoAlpha: 0 }, {
         y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.1, ease: 'power2.out',
         scrollTrigger: { trigger: '.app-features__intro', start: 'top 80%', toggleActions: 'play none none reverse' },
@@ -378,7 +386,9 @@ export function GetAppPage({
         </section>
         <ScrollExperience />
 
-        <section className="app-features ir-wrap">
+        <div className="app-finale">
+          <div className="app-finale__ink" aria-hidden="true" />
+          <section className="app-features ir-wrap">
           <div className="app-features__intro"><span className="ir-eyebrow">A little less noise</span><h2 className="ir-heading">Made for <em>the story.</em></h2><p>The kind of details that disappear when you&apos;re deep in a chapter.</p></div>
           <article className="app-feature">
             <div className="app-feature__visual app-feature__visual--modes">
@@ -392,9 +402,10 @@ export function GetAppPage({
             <div className="app-feature__copy"><span>02 &nbsp; / &nbsp; YOUR LIBRARY</span><h3 className="ir-heading">Three stories.<br /><em>Many evenings.</em></h3><p>Cold Filter Coffee, Aathi, and Blueprints for Tomorrow. An entire shelf to come back to.</p><a href="#/" onClick={onBackToLibrary} className="app-feature__link">Browse the library <ArrowRight size={15} /></a></div>
             <div className="app-feature__visual app-feature__visual--books"><div className="app-feature__book app-feature__book--first"><StoryCover story="coffee" /></div><div className="app-feature__book app-feature__book--second"><StoryCover story="aathi" /></div><div className="app-feature__book app-feature__book--third"><StoryCover story="blueprints" /></div><ClipLayer src={CLIPS.shelf} /></div>
           </article>
-        </section>
+          </section>
 
-        <section className="app-endnote"><div className="app-endnote__reveal" aria-hidden="true" /><div className="ir-wrap app-endnote__content"><BookOpen size={26} strokeWidth={1.3} /><span className="ir-eyebrow">Take the stories with you</span><h2 className="ir-heading"><span className="app-endnote__line">A place to return to,</span><em className="app-endnote__line">wherever you are.</em></h2><p>Install Inkwell on your phone from the browser, free on Android and iPhone. No app-store account needed.</p><div className="app-endnote__actions"><button className="ir-btn ir-btn--solid" type="button" onClick={downloadNow} disabled={installed}><Download size={16} /> {installed ? 'Already installed' : 'Download now'}</button><a className="app-endnote__link" href="#/" onClick={onBackToLibrary}>Keep reading online <ArrowRight size={15} /></a></div><span className="app-endnote__note">A browser-installed app, not an App Store or Google Play listing.</span></div></section>
+          <section className="app-endnote"><div className="ir-wrap app-endnote__content"><BookOpen size={26} strokeWidth={1.3} /><span className="ir-eyebrow">Take the stories with you</span><h2 className="ir-heading"><span className="app-endnote__line">A place to return to,</span><em className="app-endnote__line">wherever you are.</em></h2><p>Install Inkwell on your phone from the browser, free on Android and iPhone. No app-store account needed.</p><div className="app-endnote__actions"><button className="ir-btn ir-btn--solid" type="button" onClick={downloadNow} disabled={installed}><Download size={16} /> {installed ? 'Already installed' : 'Download now'}</button><a className="app-endnote__link" href="#/" onClick={onBackToLibrary}>Keep reading online <ArrowRight size={15} /></a></div><span className="app-endnote__note">A browser-installed app, not an App Store or Google Play listing.</span></div></section>
+        </div>
       </main>
       <footer className="app-footer ir-wrap"><button type="button" className="ir-brand" onClick={onBackToLibrary}><BrandMark /><span className="ir-brand__name">Inkwell <em>Reveries</em></span></button><span>Written after hours in Chennai · © 2026 Winter</span><a href="#/" onClick={onBackToLibrary}>Back to the library ↑</a></footer>
       {installGuide && (
