@@ -270,7 +270,7 @@ export function GetAppPage({
           invalidateOnRefresh: true,
         },
       })
-        .fromTo(bridgeReveal, { clipPath: 'circle(0% at 70% 45%)' }, { clipPath: 'circle(160% at 70% 45%)', duration: 1, ease: 'none' }, 0)
+        .fromTo(bridgeReveal, { clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(160% at 50% 50%)', duration: 1, ease: 'none' }, 0)
         .fromTo(bridgeContent, { y: 65, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.42 }, 0.27)
         .to(bridgeContent, { y: -35, autoAlpha: 0, duration: 0.25 }, 0.76);
       gsap.fromTo('.app-features__intro > *', { y: 25, autoAlpha: 0 }, {
