@@ -55,6 +55,7 @@ import { copyChapterUrl } from './lib/share';
 import { pluralize, toRoman } from './lib/roman';
 import { BrandMark } from './components/BrandMark';
 import { ChapterSelect } from './components/ChapterSelect';
+import { GetAppPage } from './components/GetAppPage';
 import coldFilterCover from './assets/cold-filter-coffee-cover.png';
 import blueprintsCover from './assets/blueprints-for-tomorrow-cover.jpg';
 
@@ -119,6 +120,9 @@ function parseHashRoute(hashStr, bpChapters) {
   const parts = raw.split('/').filter(Boolean);
   if (parts[0] === 'admin') {
     return { screen: 'admin' };
+  }
+  if (parts[0] === 'app') {
+    return { screen: 'app' };
   }
   if (parts[0] === 'cold-filter-coffee') {
     if (parts[1] === 'ch' && parts[2]) {
@@ -220,6 +224,7 @@ export default function App() {
   const [route, setRoute] = useState(() =>
     parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '', INITIAL_CHAPTERS)
   );
+  const [pwaInstallPrompt, setPwaInstallPrompt] = useState(null);
 
   const [mode, setMode] = useState('player'); // 'player' | 'studio'
   const [chapterIdx, setChapterIdx] = useState(() => {
@@ -518,6 +523,8 @@ export default function App() {
   useEffect(() => {
     if (route.screen === 'admin') {
       document.title = 'Admin Panel — Inkwell Reveries';
+    } else if (route.screen === 'app') {
+      document.title = 'Get the App — Inkwell Reveries';
     } else if (route.screen === 'story-cover' && activeCmsStory) {
       document.title = `${activeCmsStory.title} — Inkwell Reveries`;
     } else if (route.screen === 'story-chapter' && readerCmsStory && targetCmsChapterMeta) {
@@ -539,6 +546,15 @@ export default function App() {
   ]);
 
   // Auth listener
+  useEffect(() => {
+    const onBeforeInstall = (event) => {
+      event.preventDefault();
+      setPwaInstallPrompt(event);
+    };
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    return () => window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+  }, []);
+
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
       setUser(data?.session?.user ?? null);
@@ -1005,6 +1021,45 @@ export default function App() {
     );
   }
 
+  if (route.screen === 'app') {
+    return (
+      <GetAppPage
+        themeKey={themeKey}
+        onToggleTheme={toggleTheme}
+        onBackToLibrary={openLibrary}
+        user={user}
+        penName={penName}
+        installPrompt={pwaInstallPrompt}
+        onInstallPromptUsed={() => setPwaInstallPrompt(null)}
+        isAdmin={isAdmin}
+        onOpenAdmin={() => openAdminPanel(null)}
+        onOpenAccount={() => setAccountModalOpen(true)}
+        onOpenAuth={() => handleOpenAuth()}
+        authModal={
+          <AuthModal
+            key={`${authModalOpen ? '1' : '0'}-${authInitialTab}`}
+            open={authModalOpen}
+            onClose={() => setAuthModalOpen(false)}
+            notice={authNotice}
+            initialTab={authInitialTab}
+          />
+        }
+        accountModal={
+          <AccountModal
+            key={user?.id || 'guest'}
+            open={accountModalOpen}
+            onClose={() => setAccountModalOpen(false)}
+            user={user}
+            stories={cmsStories}
+            onSignOut={handleSignOut}
+            onJumpToPassage={handleJumpToPassage}
+            onOpenAdminPanel={() => openAdminPanel(null)}
+          />
+        }
+      />
+    );
+  }
+
   if (activeStory === 'cms') {
     if (!cmsReady && !readerCmsStory) {
       return (
@@ -1211,6 +1266,9 @@ export default function App() {
             </nav>
 
             <div className="ir-header-tools">
+              <a href="#/app" className="ir-icon-btn ir-icon-btn--bordered ir-get-app-link">
+                Get the App
+              </a>
               <button
                 type="button"
                 onClick={toggleTheme}
@@ -1780,6 +1838,7 @@ export default function App() {
               <div className="ir-footer-col">
                 <h3>Elsewhere</h3>
                 <ul>
+                  <li><a href="#/app">Get the App</a></li>
                   <li>
                     <a href="#about">The Thursday Letter</a>
                   </li>
